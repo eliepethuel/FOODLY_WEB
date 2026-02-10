@@ -1,0 +1,448 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodly - Le Goût du Bonheur | Livraison de Repas Premium</title>
+    <meta name="description"
+        content="Découvrez Foodly, la meilleure plateforme de livraison de repas. Des plats savoureux, livrés rapidement, pour une expérience culinaire unique.">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+    <!-- FontAwesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="container navbar">
+            <div class="logo">
+                <i class="fas fa-utensils"></i> Foodly<span>.</span>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#accueil" class="active">Accueil</a></li>
+                    <li><a href="#apropos">À Propos</a></li>
+                    <li><a href="#fonctionnalites">Fonctionnalités</a></li>
+                    <li><a href="#bestsellers">Best-Sellers</a></li>
+                    <li><a href="{% url 'menu:menu' %}">Menu Complet</a></li>
+                    <li id="nav-historique" style="display: none;">
+                        <a href="{% url 'orders:historique' %}">Mes Commandes</a>
+                    </li>
+                    <li class="cart-icon" onclick="window.location.href='{% url 'cart:panier' %}'">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="badge cart-badge">0</span>
+                    </li>
+                    <li id="nav-login">
+                        <a href="{% url 'accounts:login' %}">Connexion</a>
+                    </li>
+                    <li id="user-menu" style="display: none;">
+                        <a href="#" style="display: flex; align-items: center; gap: 8px;">
+                            <i class="fas fa-user-circle" style="font-size: 1.5rem;"></i>
+                            <span id="user-name">Utilisateur</span>
+                        </a>
+                        <button onclick="Auth.logout()"
+                            style="margin-left: 10px; padding: 8px 15px; background: var(--danger-color); color: white; border: none; border-radius: 5px; cursor: pointer;">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Héros Premium -->
+    <section class="hero" id="accueil">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <div class="hero-badge">🔥 Nouveau: Livraison en 20 minutes</div>
+            <h1 class="hero-title">
+                Vos plats préférés,<br>
+                <span class="gradient-text">livrés avec passion</span>
+            </h1>
+            <p class="hero-subtitle">Découvrez une expérience culinaire unique avec des ingrédients frais, des recettes
+                authentiques et un service de livraison rapide.</p>
+            <div class="hero-buttons">
+                <a href="{% url 'accounts:login' %}" class="btn btn-primary">
+                    <i class="fas fa-rocket"></i> Commander Maintenant
+                </a>
+                <a href="#comment-ca-marche" class="btn btn-outline">
+                    <i class="fas fa-play-circle"></i> Comment ça marche
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number" data-target="15000">0</div>
+                    <div class="stat-label">Clients Satisfaits</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="250">0</div>
+                    <div class="stat-label">Plats au Menu</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="4.9">0</div>
+                    <div class="stat-label">Note Moyenne</div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- À Propos / Présentation -->
+    <section class="about-section" id="apropos">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image fade-in-scroll">
+                    <div class="about-img-wrapper">
+                        <img src="{% static 'assets/acceuil.avif' %}" alt="Restaurant Foodly">
+                        <div class="about-badge">
+                            <i class="fas fa-award"></i>
+                            <span>Depuis 2020</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-content fade-in-scroll">
+                    <span class="section-tag">Notre Histoire</span>
+                    <h2 class="section-heading">Une passion pour la gastronomie et l'innovation</h2>
+                    <p class="section-text">Foodly est né d'une vision simple : rendre la gastronomie accessible à tous,
+                        partout et à tout moment. Nous collaborons avec les meilleurs restaurants pour vous offrir une
+                        sélection de plats exceptionnels, préparés avec amour et livrés avec soin.</p>
+                    <div class="about-features">
+                        <div class="feature-item">
+                            <i class="fas fa-leaf"></i>
+                            <div>
+                                <h4>Ingrédients Frais</h4>
+                                <p>100% bio et locaux</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-bolt"></i>
+                            <div>
+                                <h4>Livraison Rapide</h4>
+                                <p>En moins de 30 minutes</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <div>
+                                <h4>Qualité Garantie</h4>
+                                <p>Satisfaction 100%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comment ça marche -->
+    <section class="how-it-works" id="comment-ca-marche">
+        <div class="container">
+            <div class="section-title fade-in-scroll">
+                <span class="section-tag">Simple et Efficace</span>
+                <h2 class="section-heading">Comment ça marche ?</h2>
+                <p class="section-subtitle">Commandez vos plats préférés en 3 étapes simples</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card fade-in-scroll">
+                    <div class="step-icon">
+                        <i class="fas fa-search"></i>
+                        <span class="step-number">01</span>
+                    </div>
+                    <h3>Explorez le Menu</h3>
+                    <p>Parcourez notre sélection de plats délicieux et choisissez vos favoris parmi plus de 250 options.
+                    </p>
+                </div>
+                <div class="step-card fade-in-scroll" style="animation-delay: 0.1s">
+                    <div class="step-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="step-number">02</span>
+                    </div>
+                    <h3>Ajoutez au Panier</h3>
+                    <p>Sélectionnez vos portions, personnalisez vos préférences et validez votre commande en un clic.
+                    </p>
+                </div>
+                <div class="step-card fade-in-scroll" style="animation-delay: 0.2s">
+                    <div class="step-icon">
+                        <i class="fas fa-truck"></i>
+                        <span class="step-number">03</span>
+                    </div>
+                    <h3>Recevez Rapidement</h3>
+                    <p>Profitez de votre repas livré chaud à votre porte en moins de 30 minutes. Bon appétit !</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fonctionnalités -->
+    <section class="features-section" id="fonctionnalites">
+        <div class="container">
+            <div class="section-title fade-in-scroll">
+                <span class="section-tag">Pourquoi Foodly</span>
+                <h2 class="section-heading">Des fonctionnalités qui font la différence</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card fade-in-scroll">
+                    <div class="feature-icon-wrapper">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Livraison Express</h3>
+                    <p>Recevez vos plats en moins de 30 minutes, garantis chauds et frais.</p>
+                </div>
+                <div class="feature-card fade-in-scroll" style="animation-delay: 0.1s">
+                    <div class="feature-icon-wrapper">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Application Mobile</h3>
+                    <p>Commandez où que vous soyez avec notre app iOS et Android.</p>
+                </div>
+                <div class="feature-card fade-in-scroll" style="animation-delay: 0.2s">
+                    <div class="feature-icon-wrapper">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <h3>Paiement Sécurisé</h3>
+                    <p>Payez en toute sécurité par carte, PayPal ou espèces.</p>
+                </div>
+                <div class="feature-card fade-in-scroll" style="animation-delay: 0.3s">
+                    <div class="feature-icon-wrapper">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Support 24/7</h3>
+                    <p>Notre équipe est disponible jour et nuit pour vous aider.</p>
+                </div>
+                <div class="feature-card fade-in-scroll" style="animation-delay: 0.4s">
+                    <div class="feature-icon-wrapper">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Programme de Fidélité</h3>
+                    <p>Gagnez des points à chaque commande et profitez de réductions.</p>
+                </div>
+                <div class="feature-card fade-in-scroll" style="animation-delay: 0.5s">
+                    <div class="feature-icon-wrapper">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3>Suivi en Temps Réel</h3>
+                    <p>Suivez votre livraison minute par minute sur la carte.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Best-Sellers -->
+    <section class="bestsellers-section" id="bestsellers">
+        <div class="container">
+            <div class="section-title fade-in-scroll">
+                <span class="section-tag">Les Favoris</span>
+                <h2 class="section-heading">Nos Best-Sellers</h2>
+                <p class="section-subtitle">Les plats les plus commandés cette semaine</p>
+            </div>
+
+            <div class="menu-grid" id="popular-container">
+                <div class="card fade-in-scroll">
+                    <img src="{% static 'assets/Burger.avif' %}" alt="Burger Gourmet" class="card-img">
+                    <div class="card-body">
+                        <div class="card-badge">⭐ Populaire</div>
+                        <h3 class="card-title">Burger Gourmet</h3>
+                        <p class="card-description">Bœuf angus, cheddar affiné, bacon croustillant et notre sauce
+                            secrète maison.</p>
+                        <div class="card-footer">
+                            <span class="price">14.90 €</span>
+                            <button class="btn-add" onclick="window.location.href='{% url 'menu:menu' %}'">
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card fade-in-scroll" style="animation-delay: 0.1s">
+                    <img src="{% static 'assets/Pizza.avif' %}" alt="Pizza Margherita" class="card-img">
+                    <div class="card-body">
+                        <div class="card-badge">🔥 Tendance</div>
+                        <h3 class="card-title">Pizza Margherita</h3>
+                        <p class="card-description">Tomates San Marzano, mozzarella di bufala fraîche et basilic du
+                            jardin.</p>
+                        <div class="card-footer">
+                            <span class="price">12.00 €</span>
+                            <button class="btn-add" onclick="window.location.href='{% url 'menu:menu' %}'">
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card fade-in-scroll" style="animation-delay: 0.2s">
+                    <img src="{% static 'assets/salade.avif' %}" alt="Salade Healthy" class="card-img">
+                    <div class="card-body">
+                        <div class="card-badge">🌱 Healthy</div>
+                        <h3 class="card-title">Salade Healthy</h3>
+                        <p class="card-description">Quinoa bio, avocat, grenade, jeunes pousses et vinaigrette
+                            citronnée.</p>
+                        <div class="card-footer">
+                            <span class="price">11.50 €</span>
+                            <button class="btn-add" onclick="window.location.href='{% url 'menu:menu' %}'">
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center" style="margin-top: 40px;">
+                <a href="{% url 'menu:menu' %}" class="btn btn-primary btn-large">
+                    Voir Tout le Menu <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Témoignages -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-title fade-in-scroll">
+                <span class="section-tag">Ils nous font confiance</span>
+                <h2 class="section-heading">Ce que disent nos clients</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card fade-in-scroll">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Service impeccable ! Les plats arrivent toujours chauds et délicieux.
+                        Foodly est devenu mon choix numéro 1 pour la livraison."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">M</div>
+                        <div>
+                            <h4>Marie Dubois</h4>
+                            <span>Cliente depuis 2 ans</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card fade-in-scroll" style="animation-delay: 0.1s">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"La qualité des repas est exceptionnelle. On sent que les ingrédients
+                        sont frais et les portions sont généreuses. Je recommande à 100% !"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">J</div>
+                        <div>
+                            <h4>Jean Martin</h4>
+                            <span>Client régulier</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card fade-in-scroll" style="animation-delay: 0.2s">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Application super intuitive et livraison ultra rapide. L'équipe Foodly
+                        a révolutionné ma façon de commander à manger !"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">S</div>
+                        <div>
+                            <h4>Sophie Laurent</h4>
+                            <span>Cliente fidèle</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content fade-in-scroll">
+                <h2>Prêt à savourer la différence ?</h2>
+                <p>Rejoignez des milliers de clients satisfaits et découvrez pourquoi Foodly est le choix n°1 pour la
+                    livraison de repas.</p>
+                <a href="{% url 'menu:menu' %}" class="btn btn-primary btn-large">
+                    <i class="fas fa-utensils"></i> Découvrir le Menu
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-col">
+                <h3>Foodly<span style="color: var(--primary-color)">.</span></h3>
+                <p>La meilleure expérience de livraison de nourriture en ville. Des plats savoureux, livrés avec
+                    passion.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Liens Utiles</h3>
+                <ul>
+                    <li><a href="{% url 'restaurants:index' %}">Accueil</a></li>
+                    <li><a href="{% url 'menu:menu' %}">Menu</a></li>
+                    <li><a href="{% url 'cart:panier' %}">Mon Panier</a></li>
+                    <li><a href="{% url 'base:contact' %}">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Conditions d'utilisation</a></li>
+                    <li><a href="#">Politique de confidentialité</a></li>
+                    <li><a href="#">Programme de fidélité</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact</h3>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> Grand-Bassam, Côte d'Ivoire</li>
+                    <li><i class="fas fa-phone"></i> +225 07 07 07 07 07</li>
+                    <li><i class="fas fa-envelope"></i> contact@foodly.com</li>
+                    <li><i class="fas fa-clock"></i> 24/7 Service Client</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2024 Foodly. Tous droits réservés. Fait avec <i class="fas fa-heart"
+                style="color: var(--primary-color);"></i> pour les gourmets.
+        </div>
+    </footer>
+
+    <script src="{% static 'js/data.js' %}"></script>
+    <script src="{% static 'js/panier.js' %}"></script>
+    <script src="{% static 'js/auth.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+    <script>
+        // Update cart badge
+        if (window.Cart) {
+            document.querySelector('.cart-badge').textContent = Cart.getCount();
+        }
+
+        // Initialize auth header
+        if (window.Auth) {
+            Auth.initHeader();
+        }
+    </script>
+</body>
+
+</html>

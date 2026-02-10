@@ -1,0 +1,259 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Foodly | Contactez-Nous 24/7</title>
+    <meta name="description"
+        content="Besoin d'aide ? Contactez Foodly par téléphone, email ou formulaire. Notre équipe est disponible 24/7 pour répondre à vos questions.">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+    <link rel="stylesheet" href="{% static 'css/contact.css' %}">
+    <!-- FontAwesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <header>
+        <div class="container navbar">
+            <div class="logo">
+                <i class="fas fa-utensils"></i> Foodly<span>.</span>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="{% url 'restaurants:index' %}">Accueil</a></li>
+                    <li><a href="{% url 'menu:menu' %}">Menu</a></li>
+                    <li><a href="{% url 'cart:panier' %}">Panier</a></li>
+                    <li><a href="{% url 'base:contact' %}" class="active">Contact</a></li>
+                    <li id="nav-historique" style="display: none;">
+                        <a href="{% url 'orders:historique' %}">Mes Commandes</a>
+                    </li>
+                    <li class="cart-icon" onclick="window.location.href='{% url 'cart:panier' %}'">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="badge cart-badge">0</span>
+                    </li>
+                    <li id="nav-login">
+                        <a href="{% url 'accounts:login' %}">Connexion</a>
+                    </li>
+                    <li id="user-menu" style="display: none;">
+                        <a href="#" style="display: flex; align-items: center; gap: 8px;">
+                            <i class="fas fa-user-circle" style="font-size: 1.5rem;"></i>
+                            <span id="user-name">Utilisateur</span>
+                        </a>
+                        <button onclick="Auth.logout()"
+                            style="margin-left: 10px; padding: 8px 15px; background: var(--danger-color); color: white; border: none; border-radius: 5px; cursor: pointer;">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="container" style="padding-top: 60px;">
+        <div class="section-title fade-in">
+            <span class="section-tag">Besoin d'aide ?</span>
+            <h2 class="section-heading">Contactez-nous</h2>
+            <p>Nous sommes à votre écoute pour toute question ou suggestion</p>
+        </div>
+
+        <!-- Cartes d'informations rapides -->
+        <div class="info-cards fade-in">
+            <div class="info-card">
+                <i class="fas fa-phone-alt"></i>
+                <h4>Téléphone</h4>
+                <p>Appelez-nous du lundi au samedi<br><strong>+225 07 07 07 07 07</strong></p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-envelope-open-text"></i>
+                <h4>Email</h4>
+                <p>Écrivez-nous à tout moment<br><strong>contact@foodly.com</strong></p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-map-marked-alt"></i>
+                <h4>Adresse</h4>
+                <p>Venez nous rendre visite<br><strong></strong></p>
+            </div>
+        </div>
+
+        <!-- Container principal -->
+        <div class="contact-container fade-in">
+            <div class="contact-info">
+                <h3>Nos Coordonnées</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Grand-Bassam, Côte d'Ivoire</p>
+                <p><i class="fas fa-phone"></i> +225 07 07 07 07 07</p>
+                <p><i class="fas fa-envelope"></i> contact@foodly.com</p>
+                <p><i class="fas fa-clock"></i> Lun - Sam : 9h00 - 18h00</p>
+                <p><i class="fas fa-globe"></i> www.foodly.com</p>
+
+                <div style="margin-top: 30px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.2);">
+                    <h4 style="margin-bottom: 15px; font-size: 1.2rem;">Suivez-nous</h4>
+                    <div style="display: flex; gap: 15px;">
+                        <a href="#" style="color: white; font-size: 1.5rem; transition: var(--transition);"
+                            onmouseover="this.style.transform='scale(1.2)'"
+                            onmouseout="this.style.transform='scale(1)'">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="#" style="color: white; font-size: 1.5rem; transition: var(--transition);"
+                            onmouseover="this.style.transform='scale(1.2)'"
+                            onmouseout="this.style.transform='scale(1)'">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" style="color: white; font-size: 1.5rem; transition: var(--transition);"
+                            onmouseover="this.style.transform='scale(1.2)'"
+                            onmouseout="this.style.transform='scale(1)'">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" style="color: white; font-size: 1.5rem; transition: var(--transition);"
+                            onmouseover="this.style.transform='scale(1.2)'"
+                            onmouseout="this.style.transform='scale(1)'">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <form class="contact-form" id="contactForm">
+                <h3>Envoyez-nous un message</h3>
+                <div class="form-group">
+                    <input type="text" name="name" placeholder="Votre nom complet" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" name="email" placeholder="Votre adresse email" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" name="phone" placeholder="Votre numéro de téléphone">
+                </div>
+                <div class="form-group">
+                    <textarea name="message" placeholder="Votre message..." rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-paper-plane"></i> Envoyer le message
+                </button>
+            </form>
+        </div>
+
+        <!-- Map placeholder -->
+        <div class="map-container fade-in">
+            <div class="map-placeholder">
+                <i class="fas fa-map-marked-alt"></i>
+                <h3 style="color: var(--secondary-color); margin-bottom: 10px;">Trouvez-nous</h3>
+                <p>123 Rue de la Gastronomie, Paris</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Gestion du formulaire de contact
+        document.getElementById('contactForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Animation du bouton
+            const btn = this.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Envoi en cours...';
+            btn.disabled = true;
+
+            // Simulation d'envoi (remplacer par un vrai backend)
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fas fa-check"></i> Message envoyé !';
+                btn.style.background = 'var(--success-color)';
+
+                // Notification
+                const notification = document.createElement('div');
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: var(--success-color);
+                    color: white;
+                    padding: 20px 30px;
+                    border-radius: 10px;
+                    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+                    z-index: 10000;
+                    animation: slideIn 0.3s ease;
+                `;
+                notification.innerHTML = '<i class="fas fa-check-circle"></i> Votre message a été envoyé avec succès !';
+                document.body.appendChild(notification);
+
+                // Réinitialiser le formulaire
+                this.reset();
+
+                // Supprimer la notification après 3 secondes
+                setTimeout(() => {
+                    notification.remove();
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                    btn.style.background = '';
+                }, 3000);
+            }, 1500);
+        });
+
+        // Animation CSS pour la notification
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from {
+                    transform: translateX(400px);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+  <footer>
+        <div class="container footer-content">
+            <div class="footer-col">
+                <h3>Foodly<span style="color: var(--primary-color)">.</span></h3>
+                <p>La meilleure expérience de livraison de nourriture en ville. Des plats savoureux, livrés avec
+                    passion.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Liens Utiles</h3>
+                <ul>
+                    <li><a href="{% url 'restaurants:index' %}">Accueil</a></li>
+                    <li><a href="{% url 'menu:menu' %}">Menu</a></li>
+                    <li><a href="{% url 'cart:panier' %}">Mon Panier</a></li>
+                    <li><a href="{% url 'base:contact' %}">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Conditions d'utilisation</a></li>
+                    <li><a href="#">Politique de confidentialité</a></li>
+                    <li><a href="#">Programme de fidélité</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact</h3>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> Grand-Bassam, Côte d'Ivoire</li>
+                    <li><i class="fas fa-phone"></i> +225 07 07 07 07 07</li>
+                    <li><i class="fas fa-envelope"></i> contact@foodly.com</li>
+                    <li><i class="fas fa-clock"></i> 24/7 Service Client</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2024 Foodly. Tous droits réservés. Fait avec <i class="fas fa-heart"
+                style="color: var(--primary-color);"></i> pour les gourmets.
+        </div>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,145 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - Foodly | Découvrez Notre Carte de Plats Délicieux</title>
+    <meta name="description"
+        content="Explorez le menu complet de Foodly : Entrées, Plats, Desserts et Boissons. Plus de 250 options préparées avec des ingrédients frais et livrées rapidement.">
+    <link rel="stylesheet" href="{% static 'css/menu.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="container navbar">
+            <div class="logo">
+                <i class="fas fa-utensils"></i> Foodly<span>.</span>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="{% url 'restaurants:index' %}">Accueil</a></li>
+                    <li><a href="{% url 'menu:menu' %}" class="active">Menu</a></li>
+                    <li><a href="{% url 'cart:panier' %}">Panier</a></li>
+                    <li><a href="{% url 'base:contact' %}">Contact</a></li>
+                    <li id="nav-historique" style="display: none;">
+                        <a href="{% url 'orders:historique' %}">Mes Commandes</a>
+                    </li>
+                    <li class="cart-icon" onclick="window.location.href='{% url 'cart:panier' %}'">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="badge cart-badge">0</span>
+                    </li>
+                    <li id="nav-login">
+                        <a href="{% url 'accounts:login' %}">Connexion</a>
+                    </li>
+                    <li id="user-menu" style="display: none;">
+                        <a href="#" style="display: flex; align-items: center; gap: 8px;">
+                            <i class="fas fa-user-circle" style="font-size: 1.5rem;"></i>
+                            <span id="user-name">Utilisateur</span>
+                        </a>
+                        <button onclick="Auth.logout()"
+                            style="margin-left: 10px; padding: 8px 15px; background: var(--danger-color); color: white; border: none; border-radius: 5px; cursor: pointer;">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Menu Content -->
+    <section class="container" style="padding-top: 60px;">
+        <div class="section-title fade-in">
+            <span class="section-tag">Notre Sélection</span>
+            <h2 class="section-heading">Notre Menu</h2>
+            <p>Explorez nos délicieuses créations préparées avec passion</p>
+        </div>
+
+        <!-- Recherche et Filtres -->
+        <div class="search-container fade-in">
+            <input type="text" id="search-input" class="search-input" placeholder="Rechercher un plat...">
+            <i class="fas fa-search search-icon"></i>
+        </div>
+
+        <div class="filters fade-in">
+            <button class="filter-btn active" data-category="all">Tout</button>
+            <button class="filter-btn" data-category="entrees">Entrées</button>
+            <button class="filter-btn" data-category="plats">Plats</button>
+            <button class="filter-btn" data-category="desserts">Desserts</button>
+            <button class="filter-btn" data-category="boissons">Boissons</button>
+        </div>
+
+        <!-- Grille des plats (remplie par JS) -->
+        <div id="menu-container" class="menu-grid">
+            <!-- Les éléments seront injectés ici par main.js -->
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-col">
+                <h3>Foodly<span style="color: var(--primary-color)">.</span></h3>
+                <p>La meilleure expérience de livraison de nourriture en ville. Des plats savoureux, livrés avec
+                    passion.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Liens Utiles</h3>
+                <ul>
+                    <li><a href="{% url 'restaurants:index' %}">Accueil</a></li>
+                    <li><a href="{% url 'menu:menu' %}">Menu</a></li>
+                    <li><a href="{% url 'cart:panier' %}">Mon Panier</a></li>
+                    <li><a href="{% url 'base:contact' %}">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Conditions d'utilisation</a></li>
+                    <li><a href="#">Politique de confidentialité</a></li>
+                    <li><a href="#">Programme de fidélité</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact</h3>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> Grand-Bassam, Côte d'Ivoire</li>
+                    <li><i class="fas fa-phone"></i> +225 07 07 07 07 07</li>
+                    <li><i class="fas fa-envelope"></i> contact@foodly.com</li>
+                    <li><i class="fas fa-clock"></i> 24/7 Service Client</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2024 Foodly. Tous droits réservés. Fait avec <i class="fas fa-heart"
+                style="color: var(--primary-color);"></i> pour les gourmets.
+        </div>
+    </footer>
+
+    <script src="{% static 'js/data.js' %}"></script>
+    <script src="{% static 'js/panier.js' %}"></script>
+    <script src="{% static 'js/auth.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+    <script>
+        // Initialize auth header
+        if (window.Auth) {
+            Auth.initHeader();
+        }
+    </script>
+</body>
+
+</html>

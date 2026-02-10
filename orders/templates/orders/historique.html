@@ -1,0 +1,555 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes Commandes - Foodly | Historique de Vos Achats</title>
+    <meta name="description"
+        content="Consultez l'historique complet de vos commandes Foodly et suivez leur statut en temps réel.">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .orders-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding-top: 60px;
+        }
+
+        .order-card {
+            background: var(--surface-color);
+            border-radius: var(--radius);
+            box-shadow: var(--box-shadow);
+            padding: 25px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .order-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .order-header h3 {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+        }
+
+        .order-date {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .order-status {
+            display: flex;
+            align-items: center;
+        }
+
+        .badge {
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .badge-warning {
+            background: #FFF3CD;
+            color: #856404;
+        }
+
+        .badge-info {
+            background: #D1ECF1;
+            color: #0C5460;
+        }
+
+        .badge-primary {
+            background: #CCE5FF;
+            color: #004085;
+        }
+
+        .badge-success {
+            background: #D4EDDA;
+            color: #155724;
+        }
+
+        .badge-danger {
+            background: #F8D7DA;
+            color: #721C24;
+        }
+
+        .order-body {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .order-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-light);
+        }
+
+        .order-info i {
+            color: var(--primary-color);
+        }
+
+        .order-total {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+        }
+
+        .order-footer {
+            margin-top: 15px;
+            text-align: right;
+            color: var(--text-light);
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            background: white;
+            border: 2px solid var(--border-color);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--primary-color);
+        }
+
+        .filter-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-light);
+        }
+
+        .loading i {
+            font-size: 3rem;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Order Details Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--radius);
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: popIn 0.3s ease;
+        }
+
+        .modal-header {
+            padding: 25px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            color: var(--secondary-color);
+            margin: 0;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .order-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+        }
+
+        .order-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .item-details {
+            flex: 1;
+        }
+
+        .item-details h4 {
+            margin-bottom: 5px;
+            color: var(--secondary-color);
+        }
+
+        .item-quantity {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .item-price {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        @keyframes popIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <header>
+        <div class="container navbar">
+            <div class="logo">
+                <i class="fas fa-utensils"></i> Foodly<span>.</span>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="{% url 'restaurants:index' %}">Accueil</a></li>
+                    <li><a href="{% url 'menu:menu' %}">Menu</a></li>
+                    <li><a href="{% url 'cart:panier' %}">Panier</a></li>
+                    <li><a href="{% url 'base:contact' %}">Contact</a></li>
+                    <li id="nav-historique">
+                        <a href="{% url 'orders:historique' %}" class="active">Mes Commandes</a>
+                    </li>
+                    <li class="cart-icon" onclick="window.location.href='{% url 'cart:panier' %}'">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="badge cart-badge">0</span>
+                    </li>
+                    <li id="nav-login">
+                        <a href="{% url 'accounts:login' %}">Connexion</a>
+                    </li>
+                    <li id="user-menu" style="display: none;">
+                        <a href="#" style="display: flex; align-items: center; gap: 8px;">
+                            <i class="fas fa-user-circle" style="font-size: 1.5rem;"></i>
+                            <span id="user-name">Utilisateur</span>
+                        </a>
+                        <button onclick="Auth.logout()"
+                            style="margin-left: 10px; padding: 8px 15px; background: var(--danger-color); color: white; border: none; border-radius: 5px; cursor: pointer;">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Orders Content -->
+    <section class="container orders-container">
+        <div class="section-title fade-in">
+            <span class="section-tag">Vos Achats</span>
+            <h2 class="section-heading">Historique des Commandes</h2>
+            <p>Consultez toutes vos commandes et leur statut</p>
+        </div>
+
+        <!-- Filters -->
+        <div class="filter-tabs fade-in">
+            <button class="filter-btn active" onclick="filterOrders('all')">
+                <i class="fas fa-list"></i> Toutes
+            </button>
+            <button class="filter-btn" onclick="filterOrders('pending')">
+                <i class="fas fa-clock"></i> En attente
+            </button>
+            <button class="filter-btn" onclick="filterOrders('preparing')">
+                <i class="fas fa-fire"></i> En préparation
+            </button>
+            <button class="filter-btn" onclick="filterOrders('delivered')">
+                <i class="fas fa-check-circle"></i> Livrées
+            </button>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loading" class="loading">
+            <i class="fas fa-spinner"></i>
+            <p>Chargement de vos commandes...</p>
+        </div>
+
+        <!-- Orders List -->
+        <div id="orders-container" class="fade-in">
+            <!-- Rempli par JavaScript -->
+        </div>
+    </section>
+
+    <!-- Order Details Modal -->
+    <div id="order-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Détails de la commande</h2>
+                <button class="close-modal" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Rempli par JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+     <footer>
+        <div class="container footer-content">
+            <div class="footer-col">
+                <h3>Foodly<span style="color: var(--primary-color)">.</span></h3>
+                <p>La meilleure expérience de livraison de nourriture en ville. Des plats savoureux, livrés avec
+                    passion.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Liens Utiles</h3>
+                <ul>
+                    <li><a href="{% url 'restaurants:index' %}">Accueil</a></li>
+                    <li><a href="{% url 'menu:menu' %}">Menu</a></li>
+                    <li><a href="{% url 'cart:panier' %}">Mon Panier</a></li>
+                    <li><a href="{% url 'base:contact' %}">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Conditions d'utilisation</a></li>
+                    <li><a href="#">Politique de confidentialité</a></li>
+                    <li><a href="#">Programme de fidélité</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact</h3>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> Grand-Bassam, Côte d'Ivoire</li>
+                    <li><i class="fas fa-phone"></i> +225 07 07 07 07 07</li>
+                    <li><i class="fas fa-envelope"></i> contact@foodly.com</li>
+                    <li><i class="fas fa-clock"></i> 24/7 Service Client</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2024 Foodly. Tous droits réservés. Fait avec <i class="fas fa-heart"
+                style="color: var(--primary-color);"></i> pour les gourmets.
+        </div>
+    </footer>
+
+    <script src="{% static 'js/data.js' %}"></script>
+    <script src="{% static 'js/panier.js' %}"></script>
+    <script src="{% static 'js/auth.js' %}"></script>
+    <script src="{% static 'js/orders.js' %}"></script>
+    <script>
+        let allOrders = [];
+        let currentFilter = 'all';
+
+        // Protection de la page
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Vérifier authentification
+            if (!Auth.requireAuth("{% url 'orders:historique' %}")) {
+                return;
+            }
+
+            // Initialiser header
+            Auth.initHeader();
+
+            // Charger les commandes
+            await loadOrders();
+        });
+
+        // Charger les commandes
+        async function loadOrders() {
+            const loading = document.getElementById('loading');
+            const container = document.getElementById('orders-container');
+
+            try {
+                loading.style.display = 'block';
+                container.innerHTML = '';
+
+                // Récupérer les commandes
+                allOrders = await Orders.fetchOrders();
+
+                loading.style.display = 'none';
+
+                // Afficher les commandes
+                displayOrders(allOrders);
+
+            } catch (error) {
+                console.error('Erreur chargement commandes:', error);
+                loading.innerHTML = `
+                    <i class="fas fa-exclamation-circle" style="color: var(--danger-color);"></i>
+                    <p>Erreur lors du chargement des commandes</p>
+                `;
+            }
+        }
+
+        // Afficher les commandes
+        function displayOrders(orders) {
+            const container = document.getElementById('orders-container');
+            Orders.renderOrders(orders, container);
+        }
+
+        // Filtrer les commandes
+        function filterOrders(status) {
+            currentFilter = status;
+
+            // Update active button
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.closest('.filter-btn').classList.add('active');
+
+            // Filter orders
+            let filtered = allOrders;
+            if (status !== 'all') {
+                filtered = allOrders.filter(order => order.status === status);
+            }
+
+            displayOrders(filtered);
+        }
+
+        // Voir détails commande
+        async function viewOrderDetails(orderId) {
+            const modal = document.getElementById('order-modal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalBody = document.getElementById('modal-body');
+
+            try {
+                // Récupérer détails
+                const order = await Orders.getOrderDetails(orderId);
+
+                // Afficher modal
+                modalTitle.textContent = `Commande ${order.id}`;
+                modalBody.innerHTML = `
+                    <div style="margin-bottom: 20px;">
+                        <p><strong>Date:</strong> ${Orders.formatDate(order.createdAt)}</p>
+                        <p><strong>Statut:</strong> ${Orders.getStatusBadge(order.status)}</p>
+                        <p><strong>Adresse:</strong> ${order.address}</p>
+                        <p><strong>Téléphone:</strong> ${order.phone}</p>
+                    </div>
+
+                    <h3 style="margin-bottom: 15px;">Articles commandés</h3>
+                    ${order.items.map(item => `
+                        <div class="order-item">
+                            <img src="{% static '${item.image}' %}" alt="${item.name}">
+                            <div class="item-details">
+                                <h4>${item.name}</h4>
+                                <p class="item-quantity">Quantité: ${item.quantity}</p>
+                            </div>
+                            <div class="item-price">
+                                ${(item.price * item.quantity).toFixed(2)} €
+                            </div>
+                        </div>
+                    `).join('')}
+
+                    <div style="margin-top: 20px; padding-top: 20px; border-top: 2px solid var(--border-color);">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <span>Sous-total:</span>
+                            <span>${order.subtotal.toFixed(2)} €</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <span>Livraison:</span>
+                            <span>${order.delivery.toFixed(2)} €</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-size: 1.3rem; font-weight: 600; color: var(--primary-color);">
+                            <span>Total:</span>
+                            <span>${order.total.toFixed(2)} €</span>
+                        </div>
+                    </div>
+                `;
+
+                modal.classList.add('show');
+
+            } catch (error) {
+                console.error('Erreur chargement détails:', error);
+                alert('Impossible de charger les détails de la commande');
+            }
+        }
+
+        // Fermer modal
+        function closeModal() {
+            document.getElementById('order-modal').classList.remove('show');
+        }
+
+        // Fermer modal en cliquant à l'extérieur
+        document.getElementById('order-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'order-modal') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+
+</html>

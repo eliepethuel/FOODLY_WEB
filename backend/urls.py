@@ -5,6 +5,7 @@ from django.urls import path,include
 urlpatterns = [
     path('foodly/', admin.site.urls),
     path('base/', include('base.urls')),
+    path('', include('restaurants.urls')),
     path('accounts/', include('accounts.urls')),
     path('cart/', include('cart.urls')),
     path('delivery/', include('delivery.urls')),
@@ -13,6 +14,4 @@ urlpatterns = [
     path('payements/', include('payements.urls')),
     path('orders/', include('orders.urls')),
     path('reviews/', include('reviews.urls')),
-    path('', include('restaurants.urls')),
-    
 ]
