@@ -7,13 +7,6 @@
  * TODO: BACKEND INTEGRATION REQUIRED
  */
 
-const getAppUrl = (key, fallback) => {
-    if (window.APP_URLS && window.APP_URLS[key]) {
-        return window.APP_URLS[key];
-    }
-    return fallback;
-};
-
 const Orders = {
     /**
      * Clé localStorage pour simulation
@@ -211,12 +204,11 @@ const Orders = {
         if (!container) return;
 
         if (orders.length === 0) {
-            const menuUrl = getAppUrl('menu', '/menu/');
             container.innerHTML = `
                 <div style="text-align: center; padding: 60px 20px;">
                     <i class="fas fa-receipt" style="font-size: 4rem; color: var(--text-light); margin-bottom: 20px; display: block;"></i>
                     <p style="font-size: 1.2rem; color: var(--text-light); margin-bottom: 20px;">Aucune commande pour le moment</p>
-                    <a href="${menuUrl}" class="btn btn-primary">
+                    <a href="menu.html" class="btn btn-primary">
                         <i class="fas fa-utensils"></i> Découvrir le Menu
                     </a>
                 </div>

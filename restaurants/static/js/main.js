@@ -198,6 +198,16 @@ document.addEventListener('DOMContentLoaded', () => {
     // Setup scroll indicator
     setupScrollIndicator();
 
+    // Update cart badge
+    if (window.Cart) {
+        document.querySelector('.cart-badge').textContent = Cart.getCount();
+    }
+
+    // Initialize auth header
+    if (window.Auth) {
+        Auth.initHeader();
+    }
+
     // Add active state on scroll for navigation
     window.addEventListener('scroll', () => {
         const sections = document.querySelectorAll('section[id]');

@@ -8,13 +8,6 @@
  * Remplacer toutes les simulations par de vrais appels API
  */
 
-const getAppUrl = (key, fallback) => {
-    if (window.APP_URLS && window.APP_URLS[key]) {
-        return window.APP_URLS[key];
-    }
-    return fallback;
-};
-
 const Auth = {
     /**
      * Clés localStorage
@@ -52,50 +45,29 @@ const Auth = {
      * @returns {Promise<Object>}
      */
     async login(email, password) {
-        // SIMULATION - Remplacer par appel API réel
-        console.log('[SIMULATION] Login attempt:', email);
+        try {
+            const response = await fetch('http://localhost:3000/api/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password })
+            });
 
-        /* TODO: Remplacer par:
-        const response = await fetch('/api/auth/login', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email, password })
-        });
-        
-        if (!response.ok) {
-            throw new Error('Email ou mot de passe incorrect');
+            if (!response.ok) {
+                const error = await response.json();
+                throw new Error(error.message || 'Email ou mot de passe incorrect');
+            }
+
+            const data = await response.json();
+
+            // Stockage LOCAL (sera remplacé par JWT du backend)
+            localStorage.setItem(this.TOKEN_KEY, data.token);
+            localStorage.setItem(this.STORAGE_KEY, JSON.stringify(data.user));
+
+            return { success: true, user: data.user, token: data.token };
+        } catch (error) {
+            console.error('Login error:', error);
+            throw error;
         }
-        
-        const data = await response.json();
-        */
-
-        // Simulation de délai réseau
-        await new Promise(resolve => setTimeout(resolve, 1000));
-
-        // Validation basique (uniquement pour UX)
-        if (!email || !password) {
-            throw new Error('Email et mot de passe requis');
-        }
-
-        if (!this.isValidEmail(email)) {
-            throw new Error('Email invalide');
-        }
-
-        // Simulation de données utilisateur
-        const userData = {
-            id: Date.now(),
-            name: email.split('@')[0],
-            email: email,
-            createdAt: new Date().toISOString()
-        };
-
-        const token = 'fake-jwt-token-' + Date.now();
-
-        // Stockage LOCAL (sera remplacé par JWT du backend)
-        localStorage.setItem(this.TOKEN_KEY, token);
-        localStorage.setItem(this.STORAGE_KEY, JSON.stringify(userData));
-
-        return { success: true, user: userData, token };
     },
 
     /**
@@ -112,63 +84,29 @@ const Auth = {
      * @returns {Promise<Object>}
      */
     async signup(name, email, password) {
-        // SIMULATION - Remplacer par appel API réel
-        console.log('[SIMULATION] Signup attempt:', email);
+        try {
+            const response = await fetch('http://localhost:3000/api/auth/signup', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, email, password })
+            });
 
-        /* TODO: Remplacer par:
-        const response = await fetch('/api/auth/signup', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ name, email, password })
-        });
-        
-        if (!response.ok) {
-            const error = await response.json();
-            throw new Error(error.message);
+            if (!response.ok) {
+                const error = await response.json();
+                throw new Error(error.message || 'Erreur lors de l\'inscription');
+            }
+
+            const data = await response.json();
+
+            // Stockage LOCAL (sera remplacé par JWT du backend)
+            localStorage.setItem(this.TOKEN_KEY, data.token);
+            localStorage.setItem(this.STORAGE_KEY, JSON.stringify(data.user));
+
+            return { success: true, user: data.user, token: data.token };
+        } catch (error) {
+            console.error('Signup error:', error);
+            throw error;
         }
-        
-        const data = await response.json();
-        */
-
-        // Simulation de délai réseau
-        await new Promise(resolve => setTimeout(resolve, 1200));
-
-        // Validation basique (uniquement pour UX)
-        if (!name || !email || !password) {
-            throw new Error('Tous les champs sont requis');
-        }
-
-        if (!this.isValidEmail(email)) {
-            throw new Error('Email invalide');
-        }
-
-        if (password.length < 6) {
-            throw new Error('Le mot de passe doit contenir au moins 6 caractères');
-        }
-
-        // Simulation de vérification email existant
-        // TODO: Cette vérification doit être faite côté backend
-        const existingUser = localStorage.getItem('foodly_registered_' + email);
-        if (existingUser) {
-            throw new Error('Cet email est déjà enregistré');
-        }
-
-        // Simulation de données utilisateur
-        const userData = {
-            id: Date.now(),
-            name: name,
-            email: email,
-            createdAt: new Date().toISOString()
-        };
-
-        const token = 'fake-jwt-token-' + Date.now();
-
-        // Stockage LOCAL (sera remplacé par JWT du backend)
-        localStorage.setItem(this.TOKEN_KEY, token);
-        localStorage.setItem(this.STORAGE_KEY, JSON.stringify(userData));
-        localStorage.setItem('foodly_registered_' + email, 'true');
-
-        return { success: true, user: userData, token };
     },
 
     /**
@@ -195,7 +133,7 @@ const Auth = {
         localStorage.removeItem(this.STORAGE_KEY);
 
         // Redirection vers accueil
-        window.location.href = getAppUrl('index', '/');
+        window.location.href = 'index.html';
     },
 
     /**
@@ -253,7 +191,7 @@ const Auth = {
             if (redirectUrl) {
                 localStorage.setItem('redirectAfterLogin', redirectUrl);
             }
-            window.location.href = getAppUrl('login', '/accounts/login/');
+            window.location.href = 'login.html';
             return false;
         }
         return true;
@@ -269,7 +207,7 @@ const Auth = {
         if (redirectUrl) {
             window.location.href = redirectUrl;
         } else {
-            window.location.href = getAppUrl('index', '/');
+            window.location.href = 'index.html';
         }
     }
 };
