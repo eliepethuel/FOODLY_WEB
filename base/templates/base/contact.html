@@ -114,25 +114,27 @@
                     </div>
                 </div>
             </div>
+<form class="contact-form" method="POST" action="{% url 'base:contact' %}">
+    {% csrf_token %}
 
-            <form class="contact-form" id="contactForm">
-                <h3>Envoyez-nous un message</h3>
-                <div class="form-group">
-                    <input type="text" name="name" placeholder="Votre nom complet" required>
-                </div>
-                <div class="form-group">
-                    <input type="email" name="email" placeholder="Votre adresse email" required>
-                </div>
-                <div class="form-group">
-                    <input type="tel" name="phone" placeholder="Votre numéro de téléphone">
-                </div>
-                <div class="form-group">
-                    <textarea name="message" placeholder="Votre message..." rows="5" required></textarea>
-                </div>
-                <button type="submit" class="btn btn-primary">
-                    <i class="fas fa-paper-plane"></i> Envoyer le message
-                </button>
-            </form>
+    <h3>Envoyez-nous un message</h3>
+    <div class="form-group">
+        <input type="text" name="name" placeholder="Votre nom complet" required>
+    </div>
+    <div class="form-group">
+        <input type="email" name="email" placeholder="Votre adresse email" required>
+    </div>
+    <div class="form-group">
+        <input type="tel" name="number" placeholder="Votre numéro de téléphone">
+    </div>
+    <div class="form-group">
+        <textarea name="message" placeholder="Votre message..." rows="5" required></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">
+        <i class="fas fa-paper-plane"></i> Envoyer le message
+    </button>
+</form>
+
         </div>
 
         <!-- Map placeholder -->
@@ -207,7 +209,7 @@
         `;
         document.head.appendChild(style);
     </script>
-  <footer>
+<footer>
         <div class="container footer-content">
             <div class="footer-col">
                 <h3>Foodly<span style="color: var(--primary-color)">.</span></h3>
