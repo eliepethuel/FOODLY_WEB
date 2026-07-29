@@ -8,4 +8,4 @@ class ContactMessage(StandardModel):
     message = models.TextField()
 
     def __str__(self):
-        return f"{self.name} - {self.subject}"
+        return f"Message de {self.name} ({self.email})"

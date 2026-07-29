@@ -1,126 +1,158 @@
 /*
-    Foodly - Gestion du Panier (Shopping Cart)
-    Utilise localStorage pour la persistance des données.
+    Foodly - Gestion du Panier via API Django
+    Remplace le localStorage par des appels API persistants en base de données.
+    Compatible visiteur (session) et utilisateur connecté.
 */
 
+function getCsrfToken() {
+    const name = 'csrftoken';
+    const cookies = document.cookie.split(';');
+    for (let c of cookies) {
+        const trimmed = c.trim();
+        if (trimmed.startsWith(name + '=')) {
+            return decodeURIComponent(trimmed.substring(name.length + 1));
+        }
+    }
+    return '';
+}
+
 const Cart = {
-    key: 'foodly_cart',
-    items: [],
+    data: { articles: [], total: 0, nombre_articles: 0 },
 
-    init() {
-        const savedCart = localStorage.getItem(this.key);
-        if (savedCart) {
-            this.items = JSON.parse(savedCart);
-        }
+    async init() {
+        await this.refresh();
         this.updateBadge();
     },
 
-    addItem(product) {
-        const existingItem = this.items.find(item => item.id === product.id);
-
-        if (existingItem) {
-            existingItem.quantity += 1;
-        } else {
-            this.items.push({ ...product, quantity: 1 });
-        }
-
-        this.save();
-        this.updateBadge();
-
-        // Petit effet visuel ou notification pour confirmer l'ajout
-        this.showNotification(`"${product.name}" ajouté au panier !`);
-    },
-
-    removeItem(productId) {
-        this.items = this.items.filter(item => item.id !== productId);
-        this.save();
-        this.updateBadge();
-    },
-
-    updateQuantity(productId, change) {
-        const item = this.items.find(item => item.id === productId);
-        if (item) {
-            item.quantity += change;
-            if (item.quantity <= 0) {
-                this.removeItem(productId);
-            } else {
-                this.save();
+    async refresh() {
+        try {
+            const res = await fetch('/cart/api/', { headers: { 'Accept': 'application/json' } });
+            if (res.ok) {
+                this.data = await res.json();
                 this.updateBadge();
+                window.dispatchEvent(new Event('cartUpdated'));
             }
+        } catch (e) { /* silencieux */ }
+    },
+
+    async addItem(product) {
+        try {
+            const res = await fetch('/cart/api/add/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCsrfToken(),
+                },
+                body: JSON.stringify({ plat_id: product.id, quantite: 1 }),
+            });
+            const json = await res.json();
+            if (json.success) {
+                this.data = json.panier;
+                this.updateBadge();
+                window.dispatchEvent(new Event('cartUpdated'));
+                this.showNotification(`"${product.name}" ajouté au panier !`);
+            }
+        } catch (e) {
+            this.showNotification('Erreur réseau. Réessayez.', 'error');
         }
     },
 
-    clear() {
-        this.items = [];
-        this.save();
-        this.updateBadge();
+    async updateQuantity(articleId, newQuantite) {
+        try {
+            const res = await fetch('/cart/api/update/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCsrfToken(),
+                },
+                body: JSON.stringify({ article_id: articleId, quantite: newQuantite }),
+            });
+            const json = await res.json();
+            if (json.success) {
+                this.data = json.panier;
+                this.updateBadge();
+                window.dispatchEvent(new Event('cartUpdated'));
+            }
+        } catch (e) { /* silencieux */ }
     },
 
-    save() {
-        localStorage.setItem(this.key, JSON.stringify(this.items));
-        // Déclenche un événement pour que les autres scripts (comme l'affichage du panier) sachent qu'il y a eu un changement.
-        window.dispatchEvent(new Event('cartUpdated'));
+    async removeItem(articleId) {
+        try {
+            const res = await fetch('/cart/api/remove/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCsrfToken(),
+                },
+                body: JSON.stringify({ article_id: articleId }),
+            });
+            const json = await res.json();
+            if (json.success) {
+                this.data = json.panier;
+                this.updateBadge();
+                window.dispatchEvent(new Event('cartUpdated'));
+            }
+        } catch (e) { /* silencieux */ }
     },
 
-    getTotal() {
-        return this.items.reduce((total, item) => total + (item.price * item.quantity), 0);
+    async clear() {
+        try {
+            const res = await fetch('/cart/api/clear/', {
+                method: 'POST',
+                headers: { 'X-CSRFToken': getCsrfToken() },
+            });
+            const json = await res.json();
+            if (json.success) {
+                this.data = json.panier;
+                this.updateBadge();
+                window.dispatchEvent(new Event('cartUpdated'));
+            }
+        } catch (e) { /* silencieux */ }
     },
 
-    getCount() {
-        return this.items.reduce((total, item) => total + item.quantity, 0);
-    },
+    getCount() { return this.data.nombre_articles || 0; },
+    getTotal() { return this.data.total || 0; },
 
     updateBadge() {
-        const badges = document.querySelectorAll('.cart-badge');
         const count = this.getCount();
-        badges.forEach(badge => {
+        document.querySelectorAll('.cart-badge').forEach(badge => {
             badge.textContent = count;
             badge.style.display = count > 0 ? 'inline-block' : 'none';
         });
     },
 
-    showNotification(message) {
-        // Création dynamique d'une notification toast
+    showNotification(message, type = 'success') {
         const notification = document.createElement('div');
         notification.className = 'toast-notification';
-        notification.textContent = message;
-
+        notification.innerHTML = `
+            <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i>
+            ${message}`;
         Object.assign(notification.style, {
-            position: 'fixed',
-            bottom: '20px',
-            right: '20px',
-            backgroundColor: 'var(--secondary-color)',
-            color: 'white',
-            padding: '12px 24px',
-            borderRadius: '8px',
-            boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
-            zIndex: '10000',
-            opacity: '0',
-            transform: 'translateY(20px)',
-            transition: 'all 0.3s ease'
+            position: 'fixed', bottom: '24px', right: '24px',
+            background: type === 'success' ? 'linear-gradient(135deg,#FF6B35,#FF8C5A)' : '#e74c3c',
+            color: 'white', padding: '14px 22px', borderRadius: '12px',
+            boxShadow: '0 8px 24px rgba(255,107,53,0.35)',
+            zIndex: '10000', opacity: '0',
+            transform: 'translateY(20px) scale(0.95)',
+            transition: 'all 0.3s cubic-bezier(.175,.885,.32,1.275)',
+            display: 'flex', alignItems: 'center', gap: '10px',
+            fontWeight: '500', fontSize: '0.9rem',
         });
-
         document.body.appendChild(notification);
-
-        // Animation entrée
         requestAnimationFrame(() => {
             notification.style.opacity = '1';
-            notification.style.transform = 'translateY(0)';
+            notification.style.transform = 'translateY(0) scale(1)';
         });
-
-        // Disparition
         setTimeout(() => {
             notification.style.opacity = '0';
-            notification.style.transform = 'translateY(20px)';
+            notification.style.transform = 'translateY(10px)';
             setTimeout(() => notification.remove(), 300);
         }, 3000);
     }
 };
 
-// Expose globally
 window.Cart = Cart;
 
-// Initialisation au chargement de la page
 document.addEventListener('DOMContentLoaded', () => {
     Cart.init();
 });

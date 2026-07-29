@@ -20,6 +20,9 @@ const Auth = {
      * @returns {boolean}
      */
     isLoggedIn() {
+        if (typeof window.IS_AUTHENTICATED !== 'undefined') {
+            return window.IS_AUTHENTICATED;
+        }
         return localStorage.getItem(this.TOKEN_KEY) !== null;
     },
 
@@ -117,23 +120,8 @@ const Auth = {
      * Headers: { Authorization: Bearer {token} }
      */
     logout() {
-        console.log('[SIMULATION] Logout');
-
-        /* TODO: Remplacer par:
-        await fetch('/api/auth/logout', {
-            method: 'POST',
-            headers: {
-                'Authorization': 'Bearer ' + this.getToken()
-            }
-        });
-        */
-
-        // Nettoyage localStorage
-        localStorage.removeItem(this.TOKEN_KEY);
-        localStorage.removeItem(this.STORAGE_KEY);
-
-        // Redirection vers accueil
-        window.location.href = 'index.html';
+        console.log('Redirecting to Django logout');
+        window.location.href = "/accounts/logout/";
     },
 
     /**
@@ -191,7 +179,7 @@ const Auth = {
             if (redirectUrl) {
                 localStorage.setItem('redirectAfterLogin', redirectUrl);
             }
-            window.location.href = 'login.html';
+            window.location.href = "/accounts/login/";
             return false;
         }
         return true;

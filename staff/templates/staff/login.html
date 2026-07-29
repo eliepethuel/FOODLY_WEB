@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connexion Staff — Foodly ERP</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;min-height:100vh;display:flex;background:#0F1117;}
+.left-panel{
+    flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:40px;background:linear-gradient(145deg,#0F1117 0%,#1A1D27 100%);
+    position:relative;overflow:hidden;
+}
+.left-panel::before{
+    content:'';position:absolute;top:-200px;left:-200px;
+    width:600px;height:600px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,107,53,0.15) 0%,transparent 70%);
+}
+.left-panel::after{
+    content:'';position:absolute;bottom:-100px;right:-100px;
+    width:400px;height:400px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,107,53,0.08) 0%,transparent 70%);
+}
+.brand{text-align:center;z-index:1;margin-bottom:48px;}
+.brand-icon{font-size:3rem;color:#FF6B35;margin-bottom:12px;}
+.brand-name{font-size:2.5rem;font-weight:800;color:#fff;}
+.brand-name span{color:#FF6B35;}
+.brand-sub{font-size:0.85rem;color:rgba(255,255,255,0.4);letter-spacing:3px;text-transform:uppercase;margin-top:6px;}
+.features{display:flex;flex-direction:column;gap:16px;z-index:1;width:100%;max-width:340px;}
+.feature{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:16px;}
+.feature-icon{width:42px;height:42px;border-radius:10px;background:rgba(255,107,53,0.15);color:#FF6B35;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.feature-text .feature-title{color:#fff;font-weight:600;font-size:0.875rem;}
+.feature-text .feature-desc{color:rgba(255,255,255,0.4);font-size:0.775rem;margin-top:2px;}
+
+.right-panel{
+    width:480px;display:flex;align-items:center;justify-content:center;
+    padding:40px;background:#fff;
+}
+.login-box{width:100%;max-width:380px;}
+.login-title{font-size:1.75rem;font-weight:800;color:#1A1D27;margin-bottom:6px;}
+.login-sub{color:#6B7280;font-size:0.9rem;margin-bottom:32px;}
+.form-group{margin-bottom:20px;}
+.form-label{display:block;font-size:0.8rem;font-weight:600;color:#374151;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px;}
+.form-input{
+    width:100%;padding:13px 16px;border:1.5px solid #E5E7EB;border-radius:10px;
+    font-size:0.9rem;font-family:'Inter',sans-serif;color:#1A1D27;
+    transition:border-color 0.2s,box-shadow 0.2s;outline:none;
+}
+.form-input:focus{border-color:#FF6B35;box-shadow:0 0 0 3px rgba(255,107,53,0.1);}
+.input-wrapper{position:relative;}
+.input-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#9CA3AF;font-size:0.9rem;}
+.form-input.with-icon{padding-left:42px;}
+.btn-login{
+    width:100%;padding:14px;background:linear-gradient(135deg,#FF6B35,#E85A20);
+    color:#fff;border:none;border-radius:10px;font-size:0.95rem;font-weight:700;
+    cursor:pointer;font-family:'Inter',sans-serif;
+    transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:10px;
+}
+.btn-login:hover{opacity:0.92;transform:translateY(-1px);box-shadow:0 6px 20px rgba(255,107,53,0.35);}
+.alert-error{background:#FEE2E2;border:1px solid #FCA5A5;color:#B91C1C;padding:12px 16px;border-radius:10px;margin-bottom:20px;font-size:0.875rem;display:flex;align-items:center;gap:10px;}
+.back-link{text-align:center;margin-top:24px;}
+.back-link a{color:#FF6B35;text-decoration:none;font-size:0.875rem;font-weight:500;}
+.back-link a:hover{text-decoration:underline;}
+</style>
+</head>
+<body>
+<div class="left-panel">
+    <div class="brand">
+        <div class="brand-icon"><i class="fas fa-utensils"></i></div>
+        <div class="brand-name">Foodly<span>.</span></div>
+        <div class="brand-sub">Système de Gestion ERP</div>
+    </div>
+    <div class="features">
+        <div class="feature">
+            <div class="feature-icon"><i class="fas fa-chart-pie"></i></div>
+            <div class="feature-text">
+                <div class="feature-title">Dashboard Temps Réel</div>
+                <div class="feature-desc">KPIs, graphiques CA, commandes live</div>
+            </div>
+        </div>
+        <div class="feature">
+            <div class="feature-icon"><i class="fas fa-fire-burner"></i></div>
+            <div class="feature-text">
+                <div class="feature-title">Interface Cuisine WebSocket</div>
+                <div class="feature-desc">Kanban commandes mis à jour en temps réel</div>
+            </div>
+        </div>
+        <div class="feature">
+            <div class="feature-icon"><i class="fas fa-cash-register"></i></div>
+            <div class="feature-text">
+                <div class="feature-title">Caisse & Facturation</div>
+                <div class="feature-desc">Wave, Orange Money, PDF, QR Code</div>
+            </div>
+        </div>
+        <div class="feature">
+            <div class="feature-icon"><i class="fas fa-boxes-stacked"></i></div>
+            <div class="feature-text">
+                <div class="feature-title">Gestion des Stocks</div>
+                <div class="feature-desc">Alertes rupture, mouvements, recettes</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="right-panel">
+    <div class="login-box">
+        <div class="login-title">Connexion Staff</div>
+        <div class="login-sub">Accès réservé au personnel autorisé</div>
+
+        {% if messages %}
+        {% for message in messages %}
+        <div class="alert-error"><i class="fas fa-exclamation-circle"></i> {{ message }}</div>
+        {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label class="form-label" for="id_username">Identifiant</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-user input-icon"></i>
+                    <input type="text" id="id_username" name="username" class="form-input with-icon"
+                           placeholder="Votre nom d'utilisateur" autofocus required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="id_password">Mot de passe</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-lock input-icon"></i>
+                    <input type="password" id="id_password" name="password" class="form-input with-icon"
+                           placeholder="••••••••" required>
+                </div>
+            </div>
+            <button type="submit" class="btn-login">
+                <i class="fas fa-right-to-bracket"></i> Accéder au Back-Office
+            </button>
+        </form>
+
+        <div class="back-link">
+            <a href="/"><i class="fas fa-arrow-left"></i> Retour au site public</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

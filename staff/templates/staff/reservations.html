@@ -1,0 +1,34 @@
+{% extends 'staff/base.html' %}
+{% block title %}Réservations{% endblock %}
+{% block topbar_title %}<i class="fas fa-calendar-check" style="color:var(--primary);margin-right:8px;"></i> Réservations{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <div class="card-title">Réservations à venir ({{ reservations|length }})</div>
+    </div>
+    {% if reservations %}
+    <table class="data-table">
+        <thead><tr><th>Client</th><th>Téléphone</th><th>Date</th><th>Heure</th><th>Pers.</th><th>Table</th><th>Statut</th><th>Notes</th></tr></thead>
+        <tbody>
+        {% for r in reservations %}
+        <tr>
+            <td><strong>{{ r.nom_client }}</strong></td>
+            <td>{{ r.telephone }}</td>
+            <td>{{ r.date|date:"d/m/Y" }}</td>
+            <td>{{ r.heure|time:"H:i" }}</td>
+            <td>{{ r.nombre_personnes }}</td>
+            <td>{% if r.table %}Table {{ r.table.numero }}{% else %}<em style="color:var(--text-muted);">À assigner</em>{% endif %}</td>
+            <td><span class="statut-badge statut-{% if r.statut == 'confirmee' %}prete{% elif r.statut == 'annulee' %}annulee{% else %}nouvelle{% endif %}">{{ r.get_statut_display }}</span></td>
+            <td style="font-size:0.8rem;color:var(--text-muted);">{{ r.notes|truncatechars:40|default:"—" }}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div style="text-align:center;padding:60px;color:var(--text-muted);">
+        <i class="fas fa-calendar" style="font-size:2.5rem;opacity:0.3;"></i>
+        <p style="margin-top:16px;">Aucune réservation à venir</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

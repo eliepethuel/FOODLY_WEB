@@ -27,26 +27,34 @@
                     <li><a href="{% url 'menu:menu' %}">Menu</a></li>
                     <li><a href="{% url 'cart:panier' %}" class="active">Panier</a></li>
                     <li><a href="{% url 'base:contact' %}">Contact</a></li>
-                    <li id="nav-historique" style="display: none;">
-                        <a href="{% url 'orders:historique' %}">Mes Commandes</a>
-                    </li>
-                    <li class="cart-icon">
+
+                    {% if user.is_authenticated %}
+                    <li><a href="{% url 'orders:historique' %}">Mes Commandes</a></li>
+                    <li class="cart-icon" onclick="window.location.href='{% url 'cart:panier' %}'">
                         <i class="fas fa-shopping-bag"></i>
                         <span class="badge cart-badge">0</span>
                     </li>
-                    <li id="nav-login">
-                        <a href="{% url 'accounts:login' %}">Connexion</a>
-                    </li>
-                    <li id="user-menu" style="display: none;">
-                        <a href="#" style="display: flex; align-items: center; gap: 8px;">
+                    <li class="user-menu-item">
+                        <a href="{% url 'accounts:profile' %}" style="display: flex; align-items: center; gap: 8px;">
                             <i class="fas fa-user-circle" style="font-size: 1.5rem;"></i>
-                            <span id="user-name">Utilisateur</span>
+                            <span>{{ user.first_name|default:user.username }}</span>
                         </a>
-                        <button onclick="Auth.logout()"
-                            style="margin-left: 10px; padding: 8px 15px; background: var(--danger-color); color: white; border: none; border-radius: 5px; cursor: pointer;">
-                            <i class="fas fa-sign-out-alt"></i>
-                        </button>
                     </li>
+                    <li>
+                        <a href="{% url 'accounts:logout' %}" style="color: var(--danger-color);">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </a>
+                    </li>
+                    {% else %}
+                    <li class="cart-icon" onclick="window.location.href='{% url 'cart:panier' %}'">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="badge cart-badge">0</span>
+                    </li>
+                    <li>
+                        <a href="{% url 'accounts:login' %}"
+                            style="background: var(--primary-color); color: white; padding: 8px 20px; border-radius: 50px; text-decoration: none;">Connexion</a>
+                    </li>
+                    {% endif %}
                 </ul>
             </nav>
         </div>
@@ -54,96 +62,98 @@
 
     <!-- Cart Content -->
     <section class="container cart-page fade-in">
-        <div class="section-title">
-            <span class="section-tag">Votre Sélection</span>
-            <h2 class="section-heading">Votre Panier</h2>
-            <p>Finalisez votre commande</p>
-        </div>
+                <div class="section-title">
+                    <span class="section-tag">Votre Sélection</span>
+                    <h2 class="section-heading">Votre Panier</h2>
+                    <p>Finalisez votre commande</p>
+                </div>
 
-        <div class="cart-grid" id="cart-content">
-            <!-- Liste des articles -->
-            <div class="cart-items" id="cart-items-container">
-                <!-- Injecté par JS -->
-                <div style="text-align: center; padding: 60px 20px;">
-                    <i class="fas fa-shopping-basket"
-                        style="font-size: 4rem; color: var(--text-light); margin-bottom: 20px; display: block;"></i>
-                    <p style="font-size: 1.2rem; color: var(--text-light); margin-bottom: 20px;">Votre panier est vide.
-                    </p>
-                    <a href="{% url 'menu:menu' %}" class="btn btn-primary">
-                        <i class="fas fa-utensils"></i> Découvrir le Menu
-                    </a>
-                </div>
-            </div>
+                <div class="cart-grid" id="cart-content">
+                    <!-- Liste des articles -->
+                    <div class="cart-items" id="cart-items-container">
+                        <!-- Injecté par JS -->
+                        <div style="text-align: center; padding: 60px 20px;">
+                            <i class="fas fa-shopping-basket"
+                                style="font-size: 4rem; color: var(--text-light); margin-bottom: 20px; display: block;"></i>
+                            <p style="font-size: 1.2rem; color: var(--text-light); margin-bottom: 20px;">Votre panier
+                                est vide.
+                            </p>
+                            <a href="{% url 'menu:menu' %}" class="btn btn-primary">
+                                <i class="fas fa-utensils"></i> Découvrir le Menu
+                            </a>
+                        </div>
+                    </div>
 
-            <!-- Résumé -->
-            <div class="cart-summary">
-                <h3>Récapitulatif</h3>
-                <div class="summary-row">
-                    <span>Sous-total</span>
-                    <span id="subtotal">0.00 €</span>
+                    <!-- Résumé -->
+                    <div class="cart-summary">
+                        <h3>Récapitulatif</h3>
+                        <div class="summary-row">
+                            <span>Sous-total</span>
+                            <span id="subtotal">0.00 €</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Livraison (estimée)</span>
+                            <span id="delivery-fee">2.50 €</span>
+                        </div>
+                        <div class="summary-total">
+                            <span>Total</span>
+                            <span id="total-price">2.50 €</span>
+                        </div>
+                        <button class="btn btn-primary btn-block" onclick="checkAuthBeforeCheckout()">Passer la
+                            commande</button>
+                        <button class="btn btn-outline-danger btn-block" onclick="Cart.clear(); renderCartPage();">Vider
+                            le
+                            panier</button>
+                    </div>
                 </div>
-                <div class="summary-row">
-                    <span>Livraison (estimée)</span>
-                    <span id="delivery-fee">2.50 €</span>
-                </div>
-                <div class="summary-total">
-                    <span>Total</span>
-                    <span id="total-price">2.50 €</span>
-                </div>
-                <button class="btn btn-primary btn-block" onclick="checkAuthBeforeCheckout()">Passer la
-                    commande</button>
-                <button class="btn btn-outline-danger btn-block" onclick="Cart.clear(); renderCartPage();">Vider le
-                    panier</button>
-            </div>
-        </div>
     </section>
 
     <!-- Footer -->
-     <footer>
-        <div class="container footer-content">
-            <div class="footer-col">
-                <h3>Foodly<span style="color: var(--primary-color)">.</span></h3>
-                <p>La meilleure expérience de livraison de nourriture en ville. Des plats savoureux, livrés avec
-                    passion.</p>
-                <div class="social-links">
-                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
-                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+    <footer>
+                <div class="container footer-content">
+                    <div class="footer-col">
+                        <h3>Foodly<span style="color: var(--primary-color)">.</span></h3>
+                        <p>La meilleure expérience de livraison de nourriture en ville. Des plats savoureux, livrés avec
+                            passion.</p>
+                        <div class="social-links">
+                            <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        </div>
+                    </div>
+                    <div class="footer-col">
+                        <h3>Liens Utiles</h3>
+                        <ul>
+                            <li><a href="{% url 'restaurants:index' %}">Accueil</a></li>
+                            <li><a href="{% url 'menu:menu' %}">Menu</a></li>
+                            <li><a href="{% url 'cart:panier' %}">Mon Panier</a></li>
+                            <li><a href="{% url 'base:contact' %}">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h3>Support</h3>
+                        <ul>
+                            <li><a href="#">FAQ</a></li>
+                            <li><a href="#">Conditions d'utilisation</a></li>
+                            <li><a href="#">Politique de confidentialité</a></li>
+                            <li><a href="#">Programme de fidélité</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h3>Contact</h3>
+                        <ul>
+                            <li><i class="fas fa-map-marker-alt"></i> Grand-Bassam, Côte d'Ivoire</li>
+                            <li><i class="fas fa-phone"></i> +225 07 07 07 07 07</li>
+                            <li><i class="fas fa-envelope"></i> contact@foodly.com</li>
+                            <li><i class="fas fa-clock"></i> 24/7 Service Client</li>
+                        </ul>
+                    </div>
                 </div>
-            </div>
-            <div class="footer-col">
-                <h3>Liens Utiles</h3>
-                <ul>
-                    <li><a href="{% url 'restaurants:index' %}">Accueil</a></li>
-                    <li><a href="{% url 'menu:menu' %}">Menu</a></li>
-                    <li><a href="{% url 'cart:panier' %}">Mon Panier</a></li>
-                    <li><a href="{% url 'base:contact' %}">Contact</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h3>Support</h3>
-                <ul>
-                    <li><a href="#">FAQ</a></li>
-                    <li><a href="#">Conditions d'utilisation</a></li>
-                    <li><a href="#">Politique de confidentialité</a></li>
-                    <li><a href="#">Programme de fidélité</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h3>Contact</h3>
-                <ul>
-                    <li><i class="fas fa-map-marker-alt"></i> Grand-Bassam, Côte d'Ivoire</li>
-                    <li><i class="fas fa-phone"></i> +225 07 07 07 07 07</li>
-                    <li><i class="fas fa-envelope"></i> contact@foodly.com</li>
-                    <li><i class="fas fa-clock"></i> 24/7 Service Client</li>
-                </ul>
-            </div>
-        </div>
-        <div class="copyright">
-            &copy; 2024 Foodly. Tous droits réservés. Fait avec <i class="fas fa-heart"
-                style="color: var(--primary-color);"></i> pour les gourmets.
-        </div>
+                <div class="copyright">
+                    &copy; 2024 Foodly. Tous droits réservés. Fait avec <i class="fas fa-heart"
+                        style="color: var(--primary-color);"></i> pour les gourmets.
+                </div>
     </footer>
 
     <script src="{% static 'js/data.js' %}"></script>
@@ -151,35 +161,38 @@
     <script src="{% static 'js/auth.js' %}"></script>
     <script>
 
-        // Initialize auth header
-        if (window.Auth) {
-            Auth.initHeader();
-        }
+                // Initialize auth state for JS
+                window.IS_AUTHENTICATED = JSON.parse('{{ user.is_authenticated|yesno:"true,false" }}');
 
-        // Protection checkout : Connexion obligatoire
-        function checkAuthBeforeCheckout() {
-            if (!Auth.isLoggedIn()) {
-                // Sauvegarder destination pour redirection après login
-                localStorage.setItem('redirectAfterLogin', "{% url 'orders:commande' %}");
-                window.location.href = "{% url 'accounts:login' %}";
-                return;
-            }
-            window.location.href = "{% url 'orders:commande' %}";
-        }
+                // Initialize auth header
+                if (window.Auth) {
+                    Auth.initHeader();
+                }
 
-        // Logique spécifique à la page panier
-        function renderCartPage() {
-            const container = document.getElementById('cart-items-container');
-            const subtotalEl = document.getElementById('subtotal');
-            const totalEl = document.getElementById('total-price');
-            const deliveryFee = 2.50;
+                // Protection checkout : Connexion obligatoire
+                function checkAuthBeforeCheckout() {
+                    if (!Auth.isLoggedIn()) {
+                        // Sauvegarder destination pour redirection après login
+                        localStorage.setItem('redirectAfterLogin', "{% url 'orders:commande' %}");
+                        window.location.href = "{% url 'accounts:login' %}";
+                        return;
+                    }
+                    window.location.href = "{% url 'orders:commande' %}";
+                }
 
-            if (!container || !window.Cart) return;
+                // Logique spécifique à la page panier
+                function renderCartPage() {
+                    const container = document.getElementById('cart-items-container');
+                    const subtotalEl = document.getElementById('subtotal');
+                    const totalEl = document.getElementById('total-price');
+                    const deliveryFee = 2.50;
 
-            const items = window.Cart.items;
+                    if (!container || !window.Cart) return;
 
-            if (items.length === 0) {
-                container.innerHTML = `
+                    const items = window.Cart.items;
+
+                    if (items.length === 0) {
+                        container.innerHTML = `
                     <div style="text-align: center; padding: 60px 20px;">
                         <i class="fas fa-shopping-basket" style="font-size: 4rem; color: var(--text-light); margin-bottom: 20px; display: block;"></i>
                         <p style="font-size: 1.2rem; color: var(--text-light); margin-bottom: 20px;">Votre panier est vide.</p>
@@ -188,27 +201,27 @@
                         </a>
                     </div>
                 `;
-                subtotalEl.textContent = '0.00 €';
-                totalEl.textContent = '0.00 €';
-                // Désactiver le bouton commander si vide
-                document.querySelector('.btn-primary.btn-block').disabled = true;
-                document.querySelector('.btn-primary.btn-block').style.opacity = '0.5';
-                document.querySelector('.btn-primary.btn-block').style.cursor = 'not-allowed';
-                return;
-            } else {
-                document.querySelector('.btn-primary.btn-block').disabled = false;
-                document.querySelector('.btn-primary.btn-block').style.opacity = '1';
-                document.querySelector('.btn-primary.btn-block').style.cursor = 'pointer';
-            }
+                        subtotalEl.textContent = '0.00 €';
+                        totalEl.textContent = '0.00 €';
+                        // Désactiver le bouton commander si vide
+                        document.querySelector('.btn-primary.btn-block').disabled = true;
+                        document.querySelector('.btn-primary.btn-block').style.opacity = '0.5';
+                        document.querySelector('.btn-primary.btn-block').style.cursor = 'not-allowed';
+                        return;
+                    } else {
+                        document.querySelector('.btn-primary.btn-block').disabled = false;
+                        document.querySelector('.btn-primary.btn-block').style.opacity = '1';
+                        document.querySelector('.btn-primary.btn-block').style.cursor = 'pointer';
+                    }
 
-            container.innerHTML = '';
-            let subtotal = 0;
+                    container.innerHTML = '';
+                    let subtotal = 0;
 
-            items.forEach(item => {
-                const totalItemPrice = item.price * item.quantity;
-                subtotal += totalItemPrice;
+                    items.forEach(item => {
+                        const totalItemPrice = item.price * item.quantity;
+                        subtotal += totalItemPrice;
 
-                const itemHtml = `
+                        const itemHtml = `
                     <div class="cart-item">
                         <img src="{% static '${item.image}' %}" alt="${item.name}">
                         <div class="item-details">
@@ -228,25 +241,25 @@
                         </button>
                     </div>
                 `;
-                container.innerHTML += itemHtml;
-            });
+                        container.innerHTML += itemHtml;
+                    });
 
-            subtotalEl.textContent = subtotal.toFixed(2) + ' €';
-            totalEl.textContent = (subtotal + deliveryFee).toFixed(2) + ' €';
-        }
+                    subtotalEl.textContent = subtotal.toFixed(2) + ' €';
+                    totalEl.textContent = (subtotal + deliveryFee).toFixed(2) + ' €';
+                }
 
-        function updateCartItem(id, change) {
-            window.Cart.updateQuantity(id, change);
-            renderCartPage();
-        }
+                function updateCartItem(id, change) {
+                    window.Cart.updateQuantity(id, change);
+                    renderCartPage();
+                }
 
-        function removeCartItem(id) {
-            window.Cart.removeItem(id);
-            renderCartPage();
-        }
+                function removeCartItem(id) {
+                    window.Cart.removeItem(id);
+                    renderCartPage();
+                }
 
-        // Initial render
-        document.addEventListener('DOMContentLoaded', renderCartPage);
+                // Initial render
+                document.addEventListener('DOMContentLoaded', renderCartPage);
 
     </script>
 </body>

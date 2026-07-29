@@ -1,1 +1,0 @@
-from .payement_model import *

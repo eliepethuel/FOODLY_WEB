@@ -1,1 +1,1 @@
-from .restaurants_model import *
+from .restaurants_model import Restaurant, Table

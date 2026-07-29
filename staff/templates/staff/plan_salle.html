@@ -1,0 +1,125 @@
+{% extends 'staff/base.html' %}
+{% block title %}Plan de Salle{% endblock %}
+{% block topbar_title %}<i class="fas fa-chair" style="color:var(--primary);margin-right:8px;"></i> Plan de Salle Interactif{% endblock %}
+
+{% block extra_style %}
+.table-legend { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.legend-item { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 500; color: var(--text); }
+.legend-dot { width: 14px; height: 14px; border-radius: 50%; }
+.floor-plan { background: var(--card-bg); border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); position: relative; height: 520px; overflow: hidden; }
+.floor-bg { position: absolute; inset: 0; background: linear-gradient(135deg, #FAFAFA 0%, #F5F5F5 100%); }
+.floor-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px); background-size: 50px 50px; }
+.table-circle {
+    position: absolute; transform: translate(-50%,-50%); cursor: pointer;
+    border-radius: 50%; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; transition: all 0.25s; font-weight: 700;
+    border: 3px solid; box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+    user-select: none;
+}
+.table-circle:hover { transform: translate(-50%,-50%) scale(1.12); box-shadow: 0 8px 24px rgba(0,0,0,0.18); }
+.table-libre    { background: rgba(16,185,129,0.12); border-color: #10B981; color: #065F46; }
+.table-occupee  { background: rgba(239,68,68,0.12);  border-color: #EF4444; color: #B91C1C; }
+.table-reservee { background: rgba(245,158,11,0.12); border-color: #F59E0B; color: #92400E; }
+.table-nettoyage{ background: rgba(107,114,128,0.12);border-color: #9CA3AF; color: #374151; }
+.table-num { font-size: 1.1rem; font-weight: 800; line-height: 1; }
+.table-cap { font-size: 0.62rem; opacity: 0.7; margin-top: 2px; }
+.table-detail {
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    background: white; border-radius: 16px; padding: 28px; box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    z-index: 1000; width: 320px; display: none;
+}
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 999; display: none; }
+{% endblock %}
+
+{% block content %}
+<div class="table-legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#10B981;"></div> Libre ({{ tables|length }} tables)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#EF4444;"></div> Occupée</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#F59E0B;"></div> Réservée</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#9CA3AF;"></div> Nettoyage</div>
+    <div style="margin-left:auto;">
+        <button onclick="loadTables()" class="btn btn-secondary btn-sm"><i class="fas fa-rotate"></i> Actualiser</button>
+    </div>
+</div>
+
+<div class="floor-plan" id="floor-plan">
+    <div class="floor-bg"></div>
+    <div class="floor-grid"></div>
+    <!-- Tables générées en JS -->
+</div>
+
+<div class="overlay" id="overlay" onclick="closeDetail()"></div>
+<div class="table-detail" id="table-detail">
+    <h3 style="margin-bottom:16px;">Table <span id="detail-num"></span></h3>
+    <p><i class="fas fa-users"></i> Capacité : <strong id="detail-cap"></strong> personnes</p>
+    <p style="margin-top:8px;"><i class="fas fa-circle" id="detail-icon"></i> État : <strong id="detail-etat"></strong></p>
+    <div style="margin-top:20px;display:flex;flex-direction:column;gap:10px;" id="detail-actions"></div>
+    <button onclick="closeDetail()" class="btn btn-secondary" style="margin-top:16px;width:100%;">Fermer</button>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+let tablesData = [];
+
+function etatClass(e) {
+    return {'libre':'table-libre','occupee':'table-occupee','reservee':'table-reservee','nettoyage':'table-nettoyage'}[e] || 'table-libre';
+}
+function etatLabel(e) {
+    return {'libre':'Libre','occupee':'Occupée','reservee':'Réservée','nettoyage':'Nettoyage'}[e] || e;
+}
+
+function renderTables(tables) {
+    const plan = document.getElementById('floor-plan');
+    plan.querySelectorAll('.table-circle').forEach(t => t.remove());
+    tables.forEach(t => {
+        const div = document.createElement('div');
+        div.className = `table-circle ${etatClass(t.etat)}`;
+        const size = t.capacite <= 2 ? 64 : t.capacite <= 4 ? 76 : t.capacite <= 6 ? 88 : 100;
+        div.style.cssText = `left:${t.position_x*100}%;top:${t.position_y*100}%;width:${size}px;height:${size}px;`;
+        div.innerHTML = `<div class="table-num">${t.numero}</div><div class="table-cap">${t.capacite}p</div>`;
+        div.onclick = () => showDetail(t);
+        plan.appendChild(div);
+    });
+}
+
+async function loadTables() {
+    const r = await fetch('/staff/api/tables/');
+    const d = await r.json();
+    tablesData = d.tables;
+    renderTables(tablesData);
+}
+
+function showDetail(t) {
+    document.getElementById('detail-num').textContent = t.numero;
+    document.getElementById('detail-cap').textContent = t.capacite;
+    document.getElementById('detail-etat').textContent = etatLabel(t.etat);
+    const etats = ['libre','occupee','reservee','nettoyage'];
+    const labels = ['Libre','Occupée','Réservée','Nettoyage'];
+    const colors = ['var(--success)','var(--danger)','var(--warning)','#9CA3AF'];
+    document.getElementById('detail-actions').innerHTML = etats
+        .filter(e => e !== t.etat)
+        .map((e, i) => `<button onclick="changerEtat(${t.id},'${e}')" class="btn btn-sm" style="background:${colors[etats.indexOf(e)]}20;color:${colors[etats.indexOf(e)]};border:1px solid ${colors[etats.indexOf(e)]}40;"><i class="fas fa-arrow-right"></i> Passer à "${labels[etats.indexOf(e)]}"</button>`).join('');
+    document.getElementById('overlay').style.display = 'block';
+    document.getElementById('table-detail').style.display = 'block';
+}
+
+function closeDetail() {
+    document.getElementById('overlay').style.display = 'none';
+    document.getElementById('table-detail').style.display = 'none';
+}
+
+async function changerEtat(tableId, etat) {
+    await fetch(`/staff/api/table/${tableId}/etat/`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCsrfToken() },
+        body: JSON.stringify({ etat })
+    });
+    closeDetail();
+    loadTables();
+}
+
+loadTables();
+setInterval(loadTables, 20000);
+</script>
+{% endblock %}

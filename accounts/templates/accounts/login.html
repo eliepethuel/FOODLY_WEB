@@ -21,8 +21,8 @@
         }
 
         .login-card {
-            background: var(--surface-color);
-            border-radius: var(--radius);
+            background: var(--surface-color, #fff);
+            border-radius: var(--radius, 16px);
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
             max-width: 450px;
             width: 100%;
@@ -36,25 +36,25 @@
 
         .login-logo {
             font-size: 3rem;
-            color: var(--primary-color);
+            color: var(--primary-color, #FF6B00);
             margin-bottom: 15px;
         }
 
         .login-header h1 {
             font-size: 2rem;
-            color: var(--secondary-color);
+            color: var(--secondary-color, #333);
             margin-bottom: 10px;
         }
 
         .login-header p {
-            color: var(--text-light);
+            color: var(--text-light, #888);
         }
 
         .form-tabs {
             display: flex;
             gap: 10px;
             margin-bottom: 30px;
-            background: var(--background-color);
+            background: var(--background-color, #f5f5f5);
             padding: 5px;
             border-radius: 50px;
         }
@@ -66,13 +66,13 @@
             border: none;
             border-radius: 50px;
             font-weight: 600;
-            color: var(--text-color);
+            color: var(--text-color, #333);
             cursor: pointer;
-            transition: var(--transition);
+            transition: all 0.3s ease;
         }
 
         .tab-btn.active {
-            background: var(--primary-color);
+            background: var(--primary-color, #FF6B00);
             color: white;
         }
 
@@ -85,6 +85,18 @@
             animation: fadeInUp 0.3s ease;
         }
 
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
         .form-group {
             margin-bottom: 20px;
         }
@@ -93,7 +105,7 @@
             display: block;
             margin-bottom: 8px;
             font-weight: 500;
-            color: var(--text-color);
+            color: var(--text-color, #333);
         }
 
         .input-with-icon {
@@ -105,7 +117,7 @@
             left: 15px;
             top: 50%;
             transform: translateY(-50%);
-            color: var(--text-light);
+            color: var(--text-light, #888);
         }
 
         .input-with-icon input {
@@ -115,14 +127,15 @@
         .form-control {
             width: 100%;
             padding: 14px 20px;
-            border: 2px solid var(--border-color);
+            border: 2px solid var(--border-color, #e0e0e0);
             border-radius: 10px;
             font-size: 1rem;
-            transition: var(--transition);
+            transition: all 0.3s ease;
+            box-sizing: border-box;
         }
 
         .form-control:focus {
-            border-color: var(--primary-color);
+            border-color: var(--primary-color, #FF6B00);
             outline: none;
             box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.1);
         }
@@ -130,43 +143,27 @@
         .btn-login {
             width: 100%;
             padding: 14px;
-            background: var(--primary-color);
+            background: var(--primary-color, #FF6B00);
             color: white;
             border: none;
             border-radius: 10px;
             font-size: 1.1rem;
             font-weight: 600;
             cursor: pointer;
-            transition: var(--transition);
+            transition: all 0.3s ease;
             margin-top: 10px;
         }
 
         .btn-login:hover {
-            background: var(--primary-hover);
+            background: var(--primary-hover, #e05a00);
             transform: translateY(-2px);
             box-shadow: 0 5px 15px rgba(255, 107, 0, 0.3);
-        }
-
-        .btn-login:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        .forgot-password {
-            text-align: center;
-            margin-top: 20px;
-        }
-
-        .forgot-password a {
-            color: var(--primary-color);
-            font-weight: 500;
         }
 
         .divider {
             text-align: center;
             margin: 30px 0;
-            color: var(--text-light);
+            color: var(--text-light, #888);
             position: relative;
         }
 
@@ -177,7 +174,7 @@
             top: 50%;
             width: 40%;
             height: 1px;
-            background: var(--border-color);
+            background: var(--border-color, #e0e0e0);
         }
 
         .divider::before {
@@ -194,29 +191,50 @@
         }
 
         .back-home a {
-            color: var(--text-light);
+            color: var(--text-light, #888);
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            transition: var(--transition);
+            transition: all 0.3s ease;
+            text-decoration: none;
         }
 
         .back-home a:hover {
-            color: var(--primary-color);
+            color: var(--primary-color, #FF6B00);
         }
 
-        .error-message {
-            background: #ffe6e6;
-            color: var(--danger-color);
+        /* Messages Django */
+        .django-messages {
+            margin-bottom: 20px;
+        }
+
+        .alert {
             padding: 12px 15px;
             border-radius: 8px;
-            margin-bottom: 20px;
-            display: none;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
             animation: shake 0.3s ease;
         }
 
-        .error-message.show {
-            display: block;
+        .alert-error {
+            background: #ffe6e6;
+            color: #c0392b;
+            border-left: 4px solid #c0392b;
+        }
+
+        .alert-success {
+            background: #e6ffe8;
+            color: #27ae60;
+            border-left: 4px solid #27ae60;
+        }
+
+        .alert-info {
+            background: #e6f0ff;
+            color: #2980b9;
+            border-left: 4px solid #2980b9;
         }
 
         @keyframes shake {
@@ -227,11 +245,11 @@
             }
 
             25% {
-                transform: translateX(-10px);
+                transform: translateX(-6px);
             }
 
             75% {
-                transform: translateX(10px);
+                transform: translateX(6px);
             }
         }
     </style>
@@ -240,32 +258,57 @@
 <body>
     <div class="login-container">
         <div class="login-card">
+
+            <!-- En-tête -->
             <div class="login-header">
                 <div class="login-logo">
                     <i class="fas fa-utensils"></i>
                 </div>
-                <h1>Foodly<span style="color: var(--primary-color)">.</span></h1>
+                <h1>Foodly<span style="color: var(--primary-color, #FF6B00)">.</span></h1>
                 <p>Bienvenue ! Connectez-vous pour continuer</p>
             </div>
 
-            <!-- Tabs -->
+            <!-- Messages Django (succès, erreurs) -->
+            {% if messages %}
+            <div class="django-messages">
+                {% for message in messages %}
+                <div
+                    class="alert {% if message.tags == 'error' %}alert-error{% elif message.tags == 'success' %}alert-success{% else %}alert-info{% endif %}">
+                    {% if message.tags == 'error' %}
+                    <i class="fas fa-exclamation-circle"></i>
+                    {% elif message.tags == 'success' %}
+                    <i class="fas fa-check-circle"></i>
+                    {% else %}
+                    <i class="fas fa-info-circle"></i>
+                    {% endif %}
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- Onglets Connexion / Inscription -->
             <div class="form-tabs">
-                <button class="tab-btn active" onclick="switchTab('login')">Connexion</button>
-                <button class="tab-btn" onclick="switchTab('signup')">Inscription</button>
+                <button class="tab-btn active" id="tab-login" onclick="switchTab('login')">
+                    <i class="fas fa-sign-in-alt"></i> Connexion
+                </button>
+                <button class="tab-btn" id="tab-signup" onclick="switchTab('signup')">
+                    <i class="fas fa-user-plus"></i> Inscription
+                </button>
             </div>
 
-            <!-- Message d'erreur -->
-            <div id="error-message" class="error-message"></div>
-
-            <!-- Login Form -->
+            <!-- Formulaire de Connexion -->
             <div id="login-form" class="form-content active">
-                <form onsubmit="handleLogin(event)">
+                <form method="POST" action="{% url 'accounts:login' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="login">
+
                     <div class="form-group">
                         <label for="login-email">Email</label>
                         <div class="input-with-icon">
                             <i class="fas fa-envelope"></i>
-                            <input type="email" id="login-email" class="form-control" placeholder="votre@email.com"
-                                required>
+                            <input type="email" id="login-email" name="email" class="form-control"
+                                placeholder="votre@email.com" required>
                         </div>
                     </div>
 
@@ -273,31 +316,29 @@
                         <label for="login-password">Mot de passe</label>
                         <div class="input-with-icon">
                             <i class="fas fa-lock"></i>
-                            <input type="password" id="login-password" class="form-control" placeholder="••••••••"
-                                required>
+                            <input type="password" id="login-password" name="password" class="form-control"
+                                placeholder="••••••••" required>
                         </div>
                     </div>
 
-                    <button type="submit" class="btn-login" id="login-btn">
+                    <button type="submit" class="btn-login">
                         <i class="fas fa-sign-in-alt"></i> Se connecter
                     </button>
                 </form>
-
-                <div class="forgot-password">
-                    <a href="#" onclick="alert('TODO: Fonctionnalité à venir avec le backend')">
-                        Mot de passe oublié ?
-                    </a>
-                </div>
             </div>
 
-            <!-- Signup Form -->
+            <!-- Formulaire d'Inscription -->
             <div id="signup-form" class="form-content">
-                <form onsubmit="handleSignup(event)">
+                <form method="POST" action="{% url 'accounts:login' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="signup">
+
                     <div class="form-group">
                         <label for="signup-name">Nom complet</label>
                         <div class="input-with-icon">
                             <i class="fas fa-user"></i>
-                            <input type="text" id="signup-name" class="form-control" placeholder="John Doe" required>
+                            <input type="text" id="signup-name" name="name" class="form-control"
+                                placeholder="Jean Dupont" required>
                         </div>
                     </div>
 
@@ -305,8 +346,8 @@
                         <label for="signup-email">Email</label>
                         <div class="input-with-icon">
                             <i class="fas fa-envelope"></i>
-                            <input type="email" id="signup-email" class="form-control" placeholder="votre@email.com"
-                                required>
+                            <input type="email" id="signup-email" name="email" class="form-control"
+                                placeholder="votre@email.com" required>
                         </div>
                     </div>
 
@@ -314,16 +355,13 @@
                         <label for="signup-password">Mot de passe</label>
                         <div class="input-with-icon">
                             <i class="fas fa-lock"></i>
-                            <input type="password" id="signup-password" class="form-control" placeholder="••••••••"
-                                minlength="6" required>
+                            <input type="password" id="signup-password" name="password" class="form-control"
+                                placeholder="Minimum 6 caractères" minlength="6" required>
                         </div>
-                        <small style="color: var(--text-light); font-size: 0.85rem;">
-                            Minimum 6 caractères
-                        </small>
                     </div>
 
-                    <button type="submit" class="btn-login" id="signup-btn">
-                        <i class="fas fa-user-plus"></i> S'inscrire
+                    <button type="submit" class="btn-login">
+                        <i class="fas fa-user-plus"></i> Créer mon compte
                     </button>
                 </form>
             </div>
@@ -336,96 +374,20 @@
                     Retour à l'accueil
                 </a>
             </div>
+
         </div>
     </div>
 
-    <script src="{% static 'js/auth.js' %}"></script>
     <script>
-        // Switch entre login et signup
+        // Basculer entre les onglets Connexion / Inscription
         function switchTab(tab) {
-            // Update tabs
+            // Mettre à jour les boutons
             document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
+            document.getElementById('tab-' + tab).classList.add('active');
 
-            // Update forms
+            // Afficher le bon formulaire
             document.querySelectorAll('.form-content').forEach(form => form.classList.remove('active'));
             document.getElementById(tab + '-form').classList.add('active');
-
-            // Clear error
-            hideError();
-        }
-
-        // Afficher erreur
-        function showError(message) {
-            const errorEl = document.getElementById('error-message');
-            errorEl.textContent = message;
-            errorEl.classList.add('show');
-        }
-
-        // Masquer erreur
-        function hideError() {
-            const errorEl = document.getElementById('error-message');
-            errorEl.classList.remove('show');
-        }
-
-        // Gérer connexion
-        async function handleLogin(e) {
-            e.preventDefault();
-            hideError();
-
-            const email = document.getElementById('login-email').value;
-            const password = document.getElementById('login-password').value;
-            const btn = document.getElementById('login-btn');
-
-            // Disable button
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Connexion...';
-
-            try {
-                const result = await Auth.login(email, password);
-
-                if (result.success) {
-                    // Redirection
-                    Auth.handleRedirectAfterLogin();
-                }
-            } catch (error) {
-                showError(error.message);
-                btn.disabled = false;
-                btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Se connecter';
-            }
-        }
-
-        // Gérer inscription
-        async function handleSignup(e) {
-            e.preventDefault();
-            hideError();
-
-            const name = document.getElementById('signup-name').value;
-            const email = document.getElementById('signup-email').value;
-            const password = document.getElementById('signup-password').value;
-            const btn = document.getElementById('signup-btn');
-
-            // Disable button
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Inscription...';
-
-            try {
-                const result = await Auth.signup(name, email, password);
-
-                if (result.success) {
-                    // Redirection
-                    Auth.handleRedirectAfterLogin();
-                }
-            } catch (error) {
-                showError(error.message);
-                btn.disabled = false;
-                btn.innerHTML = '<i class="fas fa-user-plus"></i> S\'inscrire';
-            }
-        }
-
-        // Rediriger si déjà connecté
-        if (Auth.isLoggedIn()) {
-            window.location.href = "{% url 'menu:menu' %}";
         }
     </script>
 </body>

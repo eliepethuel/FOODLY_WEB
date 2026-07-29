@@ -1,0 +1,71 @@
+{% extends 'staff/base.html' %}
+{% block title %}Commandes{% endblock %}
+{% block topbar_title %}<i class="fas fa-receipt" style="color:var(--primary);margin-right:8px;"></i> Gestion des Commandes{% endblock %}
+{% block content %}
+
+<!-- Filtres -->
+<div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;">
+    {% for val, label in statuts %}
+    <a href="?statut={{ val }}" class="btn btn-sm {% if statut_filtre == val %}btn-primary{% else %}btn-secondary{% endif %}">{{ label }}</a>
+    {% endfor %}
+    <a href="?" class="btn btn-sm {% if not statut_filtre %}btn-primary{% else %}btn-secondary{% endif %}">Toutes</a>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <div class="card-title">{{ commandes|length }} commande(s)</div>
+    </div>
+    {% if commandes %}
+    <table class="data-table">
+        <thead>
+            <tr><th>N°</th><th>Date</th><th>Table</th><th>Type</th><th>Statut</th><th>Total</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+        {% for cmd in commandes %}
+        <tr>
+            <td><strong style="color:var(--primary);">{{ cmd.numero }}</strong></td>
+            <td>{{ cmd.created_at|date:"d/m/Y H:i" }}</td>
+            <td>{% if cmd.table %}Table {{ cmd.table.numero }}{% else %}—{% endif %}</td>
+            <td>{{ cmd.get_type_commande_display }}</td>
+            <td><span class="statut-badge statut-{{ cmd.statut }}">{{ cmd.get_statut_display }}</span></td>
+            <td><strong>{{ cmd.prix_total|floatformat:0 }} FCFA</strong></td>
+            <td>
+                <div style="display:flex;gap:6px;">
+                    {% if cmd.statut == 'nouvelle' %}
+                    <button onclick="changerStatut({{ cmd.id }},'en_preparation')" class="btn btn-sm" style="background:rgba(245,158,11,0.1);color:var(--warning);border:1px solid rgba(245,158,11,0.2);">En Prépa.</button>
+                    {% elif cmd.statut == 'en_preparation' %}
+                    <button onclick="changerStatut({{ cmd.id }},'prete')" class="btn btn-sm btn-success">Prête</button>
+                    {% elif cmd.statut == 'prete' %}
+                    <button onclick="changerStatut({{ cmd.id }},'servie')" class="btn btn-sm" style="background:rgba(59,130,246,0.1);color:var(--info);border:1px solid rgba(59,130,246,0.2);">Servie</button>
+                    {% endif %}
+                    {% if cmd.statut not in 'payee,terminee,annulee' %}
+                    <button onclick="changerStatut({{ cmd.id }},'annulee')" class="btn btn-sm btn-danger">Annuler</button>
+                    {% endif %}
+                </div>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div style="text-align:center;padding:60px;color:var(--text-muted);">
+        <i class="fas fa-receipt" style="font-size:2.5rem;opacity:0.3;"></i>
+        <p style="margin-top:16px;">Aucune commande</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+async function changerStatut(id, statut) {
+    const r = await fetch(`/staff/api/commande/${id}/statut/`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCsrfToken() },
+        body: JSON.stringify({ statut })
+    });
+    const d = await r.json();
+    if (d.success) window.location.reload();
+}
+</script>
+{% endblock %}

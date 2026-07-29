@@ -29,14 +29,23 @@
     <header>
         <div class="container navbar">
             <div class="logo">
-                <i class="fas fa-utensils"></i> Foodly<span>.</span>
+                <a href="{% url 'restaurants:index' %}" style="text-decoration: none; color: inherit;">
+                    <i class="fas fa-utensils"></i> Foodly<span>.</span>
+                </a>
             </div>
             <nav>
                 <ul class="nav-links">
                     <li><a href="{% url 'restaurants:index' %}">Accueil</a></li>
                     <li><a href="{% url 'menu:menu' %}">Menu</a></li>
                     <li><a href="{% url 'cart:panier' %}">Panier</a></li>
-                    <li><a href="{% url 'base:contact' %}">Contact</a></li>
+                    {% if user.is_authenticated %}
+                    <li><a href="{% url 'accounts:profile' %}">Profil</a></li>
+                    <li><a href="{% url 'accounts:logout' %}" style="color: var(--danger-color);">Déconnexion</a></li>
+                    {% else %}
+                    <li><a href="{% url 'accounts:login' %}"
+                            style="background: var(--primary-color); color: white; padding: 8px 20px; border-radius: 50px; text-decoration: none;">Connexion</a>
+                    </li>
+                    {% endif %}
                 </ul>
             </nav>
         </div>
@@ -111,13 +120,14 @@
                 style="font-size: 60px; color: var(--success-color); margin-bottom: 20px;"></i>
             <h3>Commande Confirmée !</h3>
             <p>Merci pour votre commande. Elle arrivera dans environ 30 minutes.</p>
-            <button class="btn btn-primary" onclick="window.location.href='{% url 'restaurants:index' %}'" style="margin-top: 20px;">Retour
+            <button class="btn btn-primary" onclick="window.location.href='{% url 'restaurants:index' %}'"
+                style="margin-top: 20px;">Retour
                 à l'accueil</button>
         </div>
     </div>
 
     <!-- Footer -->
-     <footer>
+    <footer>
         <div class="container footer-content">
             <div class="footer-col">
                 <h3>Foodly<span style="color: var(--primary-color)">.</span></h3>

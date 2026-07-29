@@ -175,11 +175,25 @@ function setupScrollIndicator() {
 
 // Initialize all landing page features
 document.addEventListener('DOMContentLoaded', () => {
-    // Existing menu functionality
+    // Chargement asynchrone du menu depuis l'API Django
     if (document.getElementById('menu-container')) {
-        renderMenu(menuData);
-        setupFilters();
-        setupSearch();
+        // Afficher un loader pendant le chargement
+        const container = document.getElementById('menu-container');
+        container.innerHTML = `
+            <div style="text-align:center; padding:60px; width:100%;">
+                <i class="fas fa-spinner fa-spin" style="font-size:2rem; color:var(--primary-color);"></i>
+                <p style="margin-top:15px; color:var(--text-light);">Chargement du menu...</p>
+            </div>`;
+
+        // Charger les catégories (boutons filtres) et les plats depuis l'API
+        setupDynamicFilters().then(() => {
+            loadMenuFromAPI().then(data => {
+                window.menuData = data;
+                renderMenu(data);
+                setupFilters();
+                setupSearch();
+            });
+        });
     }
 
     // Landing page specific features
