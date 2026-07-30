@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuisine · FOODLY Staff</title>
+<meta name="description" content="Kanban cuisine FOODLY : nouvelles commandes, préparation, prêtes et servies.">
+<link rel="icon" href="../favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/staff.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/animations.css">
+<link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body data-page="kitchen" data-nav-active="kitchen" data-page-title="Cuisine">
+<div class="app">
+  <div class="main">
+    <main class="content">
+      <header class="page-head">
+        <div>
+          <h1>Cuisine</h1>
+          <p>Suivi des tickets en temps réel · glisser-déposer entre les colonnes</p>
+        </div>
+        <div class="page-head__actions"><div class="segmented"><button type="button" class="is-active">Tous les postes</button><button type="button">Chaud</button><button type="button">Froid</button><button type="button">Desserts</button></div>
+     <button class="btn btn-primary" type="button" data-modal-open="modal-ticket"><span data-icon="plus" data-icon-size="16"></span>Nouveau ticket</button></div>
+      </header>
+
+      <section class="grid grid--kpi" data-stagger>
+        <article class="glass-card kpi-card"><div class="kpi-card__top"><span class="kpi-card__label">Tickets actifs</span><span class="kpi-card__icon" data-icon="kitchen"></span></div><p class="kpi-card__value"><span data-count="0">0</span></p><div class="kpi-card__foot"><span>Toutes colonnes confondues</span></div></article>
+        <article class="glass-card kpi-card"><div class="kpi-card__top"><span class="kpi-card__label">Temps moyen</span><span class="kpi-card__icon" data-icon="timer"></span></div><p class="kpi-card__value"><span data-count="0">0</span><span class="unit">min</span></p><div class="kpi-card__foot"><span>Préparation → prêt</span></div></article>
+        <article class="glass-card kpi-card"><div class="kpi-card__top"><span class="kpi-card__label">Tickets en retard</span><span class="kpi-card__icon" data-icon="alert"></span></div><p class="kpi-card__value"><span data-count="0">0</span></p><div class="kpi-card__foot"><span>Au-delà du seuil défini</span></div></article>
+        <article class="glass-card kpi-card"><div class="kpi-card__top"><span class="kpi-card__label">Servis aujourd'hui</span><span class="kpi-card__icon" data-icon="check"></span></div><p class="kpi-card__value"><span data-count="0">0</span></p><div class="kpi-card__foot"><span>Depuis l'ouverture</span></div></article>
+      </section>
+
+      <div class="kanban">
+          <section class="kanban-col kanban-col--new" data-stage="new" aria-label="Nouvelles">
+            <header class="kanban-col__head">
+              <span class="kanban-col__dot"></span>
+              <h2>Nouvelles</h2>
+              <span class="kanban-col__count">0</span>
+            </header>
+            <div class="kanban-col__body">
+              <div data-empty><div class="empty-state">
+              <span class="empty-state__icon" data-icon="kitchen" data-icon-size="22"></span>
+              <strong>Aucun ticket</strong>
+              <p>Les nouveaux tickets envoyés par la salle apparaîtront ici.</p>
+            </div></div>
+            </div>
+          </section>
+          <section class="kanban-col kanban-col--prep" data-stage="prep" aria-label="En préparation">
+            <header class="kanban-col__head">
+              <span class="kanban-col__dot"></span>
+              <h2>En préparation</h2>
+              <span class="kanban-col__count">0</span>
+            </header>
+            <div class="kanban-col__body">
+              <div data-empty><div class="empty-state">
+              <span class="empty-state__icon" data-icon="kitchen" data-icon-size="22"></span>
+              <strong>Aucun ticket</strong>
+              <p>Déplacez un ticket ici pour démarrer sa préparation.</p>
+            </div></div>
+            </div>
+          </section>
+          <section class="kanban-col kanban-col--ready" data-stage="ready" aria-label="Prêtes">
+            <header class="kanban-col__head">
+              <span class="kanban-col__dot"></span>
+              <h2>Prêtes</h2>
+              <span class="kanban-col__count">0</span>
+            </header>
+            <div class="kanban-col__body">
+              <div data-empty><div class="empty-state">
+              <span class="empty-state__icon" data-icon="kitchen" data-icon-size="22"></span>
+              <strong>Aucun ticket</strong>
+              <p>Les préparations terminées attendent ici d'être servies.</p>
+            </div></div>
+            </div>
+          </section>
+          <section class="kanban-col kanban-col--served" data-stage="served" aria-label="Servies">
+            <header class="kanban-col__head">
+              <span class="kanban-col__dot"></span>
+              <h2>Servies</h2>
+              <span class="kanban-col__count">0</span>
+            </header>
+            <div class="kanban-col__body">
+              <div data-empty><div class="empty-state">
+              <span class="empty-state__icon" data-icon="kitchen" data-icon-size="22"></span>
+              <strong>Aucun ticket</strong>
+              <p>Historique court des tickets servis pendant le service.</p>
+            </div></div>
+            </div>
+          </section></div>
+
+    </main>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modal-ticket" hidden role="dialog" aria-modal="true" aria-labelledby="modal-ticket-title">
+  <div class="modal-premium">
+    <header class="modal-premium__head">
+      <div><h2 id="modal-ticket-title">Nouveau ticket cuisine</h2><p>Saisissez les éléments à préparer.</p></div>
+      <button class="icon-btn" type="button" data-modal-close aria-label="Fermer"><span data-icon="x" data-icon-size="16"></span></button>
+    </header>
+    <form id="ticket-form">
+      <div class="modal-premium__body">
+        <div class="form-grid">
+          <div class="field"><label for="tk-ref">Référence</label><input class="input" id="tk-ref" name="ref" placeholder="Numéro de commande"></div>
+          <div class="field"><label for="tk-target">Destination</label><input class="input" id="tk-target" name="target" placeholder="Table, emporter, livraison"></div>
+        </div>
+        <div class="field">
+          <label for="tk-items">Articles</label>
+          <textarea class="textarea" id="tk-items" name="items" placeholder="Une ligne par article, ex. : 2 x nom de l'article"></textarea>
+          <small>Format accepté : « 2 x article » ou simplement le nom de l'article.</small>
+        </div>
+        <div class="form-grid">
+          <div class="field"><label for="tk-priority">Priorité</label>
+            <select class="select" id="tk-priority" name="priority"><option value="normal">Normale</option><option value="medium">Élevée</option><option value="high">Urgente</option></select>
+          </div>
+          <div class="field"><label for="tk-note">Note cuisine</label><input class="input" id="tk-note" name="note" placeholder="Allergie, cuisson, remarque"></div>
+        </div>
+      </div>
+      <footer class="modal-premium__foot">
+        <button class="btn btn-secondary" type="button" data-modal-close>Annuler</button>
+        <button class="btn btn-primary" type="submit"><span data-icon="check" data-icon-size="16"></span>Envoyer en cuisine</button>
+      </footer>
+    </form>
+  </div>
+</div>
+
+<script src="../assets/js/staff.js"></script>
+<script src="../assets/js/charts.js"></script>
+<script src="../assets/js/kitchen.js"></script>
+</body>
+</html>

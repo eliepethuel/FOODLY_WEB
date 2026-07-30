@@ -1,0 +1,106 @@
+/* ==========================================================================
+   FOODLY ERP — animations.css
+   Keyframes, entrance choreography, motion utilities (GPU-friendly, 60 FPS)
+   ========================================================================== */
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translate3d(0, 14px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translate3d(28px, 0, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes toast-out {
+  to { opacity: 0; transform: translate3d(24px, 0, 0) scale(0.96); }
+}
+@keyframes shimmer { 100% { transform: translateX(100%); } }
+@keyframes ripple-out { to { transform: scale(2.6); opacity: 0; } }
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 currentColor; opacity: 1; }
+  70% { box-shadow: 0 0 0 5px transparent; opacity: 0.75; }
+}
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+@keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes shrink-x { from { width: 100%; } to { width: 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes draw-line { to { stroke-dashoffset: 0; } }
+@keyframes rise-bar { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes pop-check {
+  0% { transform: scale(0.4); opacity: 0; }
+  60% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+/* ---------- Utilities ---------- */
+.animate-fade-in { animation: fade-in var(--dur-slow) var(--ease) both; }
+.animate-fade-up { animation: fade-in-up var(--dur-slow) var(--spring) both; }
+.animate-scale-in { animation: scale-in var(--dur) var(--spring) both; }
+.animate-slide-right { animation: slide-in-right var(--dur-slow) var(--spring) both; }
+.animate-float { animation: float-soft 4s var(--ease) infinite; }
+.animate-pulse-soft { animation: pulse-soft 1.8s var(--ease) infinite; }
+.animate-spin { animation: spin 900ms linear infinite; }
+.animate-pop { animation: pop-check var(--dur-slow) var(--spring) both; }
+
+/* Staggered reveal: elements marked [data-stagger] inside a container */
+[data-stagger] > * {
+  animation: fade-in-up var(--dur-slow) var(--spring) both;
+  animation-delay: calc(var(--i, 0) * 55ms);
+}
+
+/* Reveal on scroll (driven by staff.js IntersectionObserver) */
+.reveal { opacity: 0; transform: translate3d(0, 18px, 0); }
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  transition: opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--spring);
+  transition-delay: calc(var(--i, 0) * 45ms);
+}
+
+/* Smooth page transition */
+.page-enter { animation: fade-in-up 380ms var(--spring) both; }
+body.is-navigating .content { opacity: 0; transform: translate3d(0, -8px, 0); transition: opacity 180ms var(--ease), transform 180ms var(--ease); }
+
+/* Hover helpers */
+.hover-lift { transition: transform var(--dur) var(--spring), box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+.hover-glow:hover { box-shadow: var(--shadow-glow); }
+.press { transition: transform 90ms var(--ease); }
+.press:active { transform: scale(0.97); }
+
+/* Animated counters keep layout stable */
+[data-count] { font-variant-numeric: tabular-nums; }
+
+/* Charts */
+.chart-line { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: draw-line 1.4s var(--ease) forwards; }
+.chart-area { opacity: 0; animation: fade-in 900ms var(--ease) 400ms forwards; }
+.chart-bar { transform-origin: bottom; animation: rise-bar 700ms var(--spring) both; }
+
+/* Drag & drop (kanban) */
+.is-dragging { opacity: 0.45; transform: scale(0.98) rotate(-0.6deg); cursor: grabbing; }
+.kanban-col.is-drop-target { border-color: var(--orange); background: var(--orange-soft); }
+.kanban-col.is-drop-target .kanban-col__body { outline: 1px dashed var(--orange-ring); outline-offset: -6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}

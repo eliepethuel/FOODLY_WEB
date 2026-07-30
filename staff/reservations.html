@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Réservations · FOODLY Staff</title>
+<meta name="description" content="Calendrier et gestion des réservations FOODLY : créneaux, statuts et détails.">
+<link rel="icon" href="../favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/staff.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/animations.css">
+<link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body data-page="reservations" data-nav-active="reservations" data-page-title="Réservations">
+<div class="app">
+  <div class="main">
+    <main class="content">
+      <header class="page-head">
+        <div>
+          <h1>Réservations</h1>
+          <p>Calendrier, créneaux et suivi des réservations</p>
+        </div>
+        <div class="page-head__actions"><button class="btn btn-secondary" type="button"><span data-icon="print" data-icon-size="16"></span>Feuille de service</button>
+     <button class="btn btn-primary" type="button" data-modal-open="modal-reservation"><span data-icon="plus" data-icon-size="16"></span>Nouvelle réservation</button></div>
+      </header>
+
+      <section class="grid grid--kpi" data-stagger>
+        <article class="glass-card kpi-card"><div class="kpi-card__top"><span class="kpi-card__label">Réservations du jour</span><span class="kpi-card__icon" data-icon="reservations"></span></div><p class="kpi-card__value"><span data-count="0">0</span><span class="unit"></span></p><div class="kpi-card__foot"><span class="trend trend--flat"><span data-icon="trend_up" data-icon-size="13"></span>0 %</span><span>vs période précédente</span></div></article><article class="glass-card kpi-card"><div class="kpi-card__top"><span class="kpi-card__label">Couverts attendus</span><span class="kpi-card__icon" data-icon="users"></span></div><p class="kpi-card__value"><span data-count="0">0</span><span class="unit"></span></p><div class="kpi-card__foot"><span class="trend trend--flat"><span data-icon="trend_up" data-icon-size="13"></span>0 %</span><span>vs période précédente</span></div></article><article class="glass-card kpi-card"><div class="kpi-card__top"><span class="kpi-card__label">Confirmées</span><span class="kpi-card__icon" data-icon="check"></span></div><p class="kpi-card__value"><span data-count="0">0</span><span class="unit"></span></p><div class="kpi-card__foot"><span class="trend trend--flat"><span data-icon="trend_up" data-icon-size="13"></span>0 %</span><span>vs période précédente</span></div></article><article class="glass-card kpi-card"><div class="kpi-card__top"><span class="kpi-card__label">No-show</span><span class="kpi-card__icon" data-icon="x"></span></div><p class="kpi-card__value"><span data-count="0">0</span><span class="unit"></span></p><div class="kpi-card__foot"><span class="trend trend--flat"><span data-icon="trend_up" data-icon-size="13"></span>0 %</span><span>vs période précédente</span></div></article>
+      </section>
+
+      <section class="grid grid--split">
+        <div class="glass-card glass-card--flush">
+          <div class="glass-card__head">
+            <h2>Calendrier</h2>
+            <div class="row">
+              <button class="icon-btn" type="button" aria-label="Mois précédent"><span data-icon="arrow_left" data-icon-size="16"></span></button>
+              <strong style="font-size:13px" data-calendar-label>Mois en cours</strong>
+              <button class="icon-btn" type="button" aria-label="Mois suivant"><span data-icon="arrow_right" data-icon-size="16"></span></button>
+            </div>
+          </div>
+          <div class="glass-card__body">
+            <div class="calendar"><span class="calendar__dow">Lun</span><span class="calendar__dow">Mar</span><span class="calendar__dow">Mer</span><span class="calendar__dow">Jeu</span><span class="calendar__dow">Ven</span><span class="calendar__dow">Sam</span><span class="calendar__dow">Dim</span><button type="button" class="calendar__day">1</button><button type="button" class="calendar__day">2</button><button type="button" class="calendar__day">3</button><button type="button" class="calendar__day">4</button><button type="button" class="calendar__day">5</button><button type="button" class="calendar__day">6</button><button type="button" class="calendar__day">7</button><button type="button" class="calendar__day">8</button><button type="button" class="calendar__day">9</button><button type="button" class="calendar__day">10</button><button type="button" class="calendar__day">11</button><button type="button" class="calendar__day">12</button><button type="button" class="calendar__day">13</button><button type="button" class="calendar__day">14</button><button type="button" class="calendar__day is-today">15</button><button type="button" class="calendar__day">16</button><button type="button" class="calendar__day">17</button><button type="button" class="calendar__day">18</button><button type="button" class="calendar__day">19</button><button type="button" class="calendar__day">20</button><button type="button" class="calendar__day">21</button><button type="button" class="calendar__day">22</button><button type="button" class="calendar__day">23</button><button type="button" class="calendar__day">24</button><button type="button" class="calendar__day">25</button><button type="button" class="calendar__day">26</button><button type="button" class="calendar__day">27</button><button type="button" class="calendar__day">28</button><button type="button" class="calendar__day">29</button><button type="button" class="calendar__day">30</button></div>
+            <hr class="divider" style="margin:20px 0">
+            <div class="section-title"><h2>Créneaux</h2><span>Sélection multiple possible</span></div>
+            <div class="timeslots"><button class="chip" type="button">12:00</button><button class="chip" type="button">12:30</button><button class="chip" type="button">13:00</button><button class="chip" type="button">13:30</button><button class="chip" type="button">14:00</button><button class="chip" type="button">14:30</button><button class="chip" type="button">19:00</button><button class="chip" type="button">19:30</button><button class="chip" type="button">20:00</button><button class="chip" type="button">20:30</button><button class="chip" type="button">21:00</button><button class="chip" type="button">21:30</button><button class="chip" type="button">22:00</button><button class="chip" type="button">22:30</button></div>
+          </div>
+        </div>
+
+        <div class="stack">
+          <div class="glass-card glass-card--flush">
+            <div class="glass-card__head"><h2>Réservations du jour</h2><span class="status-badge status-badge--neutral">0</span></div>
+            <div class="empty-state">
+              <span class="empty-state__icon" data-icon="calendar_check" data-icon-size="22"></span>
+              <strong>Aucune réservation</strong>
+              <p>Les réservations du jour sélectionné s'afficheront dans cette liste.</p><button class="btn btn-primary btn--sm" type="button" data-modal-open="modal-reservation" style="margin-top:8px">Nouvelle réservation</button>
+            </div>
+          </div>
+          <div class="glass-card">
+            <div class="section-title"><h2>Détail de la réservation</h2></div>
+            <dl>
+              <div class="kv"><dt>Client</dt><dd>—</dd></div>
+              <div class="kv"><dt>Couverts</dt><dd>—</dd></div>
+              <div class="kv"><dt>Table</dt><dd>—</dd></div>
+              <div class="kv"><dt>Heure</dt><dd>—</dd></div>
+              <div class="kv"><dt>Statut</dt><dd><span class="status-badge status-badge--neutral">Inconnu</span></dd></div>
+            </dl>
+            <div class="row" style="margin-top:16px;gap:8px">
+              <button class="btn btn-primary btn--sm" type="button" data-toast="Réservation confirmée" data-toast-variant="success">Confirmer</button>
+              <button class="btn btn-secondary btn--sm" type="button" data-toast="Client marqué arrivé" data-toast-variant="info">Arrivé</button>
+              <button class="btn btn-danger btn--sm" type="button" data-toast="Réservation annulée" data-toast-variant="danger">Annuler</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modal-reservation" hidden role="dialog" aria-modal="true" aria-labelledby="modal-res-title">
+  <div class="modal-premium">
+    <header class="modal-premium__head">
+      <div><h2 id="modal-res-title">Nouvelle réservation</h2><p>Enregistrez une demande de table.</p></div>
+      <button class="icon-btn" type="button" data-modal-close aria-label="Fermer"><span data-icon="x" data-icon-size="16"></span></button>
+    </header>
+    <div class="modal-premium__body">
+      <div class="form-grid">
+        <div class="field"><label for="r-name">Nom du client</label><input class="input" id="r-name" placeholder="Nom de la réservation"></div>
+        <div class="field"><label for="r-phone">Téléphone</label><input class="input" id="r-phone" type="tel" placeholder="Numéro de contact"></div>
+        <div class="field"><label for="r-date">Date</label><input class="input" id="r-date" type="date"></div>
+        <div class="field"><label for="r-time">Heure</label><input class="input" id="r-time" type="time"></div>
+        <div class="field"><label for="r-guests">Couverts</label><input class="input" id="r-guests" type="number" min="1" placeholder="2"></div>
+        <div class="field"><label for="r-zone">Zone souhaitée</label><select class="select" id="r-zone"><option>Sans préférence</option><option>Salle principale</option><option>Terrasse</option><option>Salon privé</option></select></div>
+      </div>
+      <div class="field"><label for="r-note">Demande particulière</label><textarea class="textarea" id="r-note" placeholder="Anniversaire, accessibilité, allergies…"></textarea></div>
+    </div>
+    <footer class="modal-premium__foot">
+      <button class="btn btn-secondary" type="button" data-modal-close>Annuler</button>
+      <button class="btn btn-primary" type="button" data-modal-close data-toast="Réservation enregistrée" data-toast-variant="success">Enregistrer</button>
+    </footer>
+  </div>
+</div>
+
+<script src="../assets/js/staff.js"></script>
+<script src="../assets/js/charts.js"></script>
+
+</body>
+</html>

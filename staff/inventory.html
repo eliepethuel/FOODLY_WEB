@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventaire · FOODLY Staff</title>
+<meta name="description" content="Suivi des stocks FOODLY : niveaux, seuils d'alerte, valeur et mouvements.">
+<link rel="icon" href="../favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/staff.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/animations.css">
+<link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body data-page="inventory" data-nav-active="inventory" data-page-title="Inventaire">
+<div class="app">
+  <div class="main">
+    <main class="content">
+      <header class="page-head">
+        <div>
+          <h1>Inventaire</h1>
+          <p>Stocks, seuils d'alerte et mouvements de marchandises</p>
+        </div>
+        <div class="page-head__actions"><button class="btn btn-secondary" type="button" data-toast="Inventaire exporté" data-toast-variant="info"><span data-icon="download" data-icon-size="16"></span>Exporter</button>
+     <button class="btn btn-primary" type="button" data-modal-open="modal-stock"><span data-icon="plus" data-icon-size="16"></span>Entrée de stock</button></div>
+      </header>
+
+      <section class="grid grid--kpi" data-stagger>
+        <article class="glass-card kpi-card"><div class="kpi-card__top"><span class="kpi-card__label">Références suivies</span><span class="kpi-card__icon" data-icon="box"></span></div><p class="kpi-card__value"><span data-count="0">0</span><span class="unit"></span></p><div class="kpi-card__foot"><span class="trend trend--flat"><span data-icon="trend_up" data-icon-size="13"></span>0 %</span><span>vs période précédente</span></div></article><article class="glass-card kpi-card"><div class="kpi-card__top"><span class="kpi-card__label">Valeur du stock</span><span class="kpi-card__icon" data-icon="euro"></span></div><p class="kpi-card__value"><span data-count="0">0</span><span class="unit"> €</span></p><div class="kpi-card__foot"><span class="trend trend--flat"><span data-icon="trend_up" data-icon-size="13"></span>0 %</span><span>vs période précédente</span></div></article><article class="glass-card kpi-card"><div class="kpi-card__top"><span class="kpi-card__label">Seuils atteints</span><span class="kpi-card__icon" data-icon="alert"></span></div><p class="kpi-card__value"><span data-count="0">0</span><span class="unit"></span></p><div class="kpi-card__foot"><span class="trend trend--flat"><span data-icon="trend_up" data-icon-size="13"></span>0 %</span><span>vs période précédente</span></div></article><article class="glass-card kpi-card"><div class="kpi-card__top"><span class="kpi-card__label">Ruptures</span><span class="kpi-card__icon" data-icon="x"></span></div><p class="kpi-card__value"><span data-count="0">0</span><span class="unit"></span></p><div class="kpi-card__foot"><span class="trend trend--flat"><span data-icon="trend_up" data-icon-size="13"></span>0 %</span><span>vs période précédente</span></div></article>
+      </section>
+
+      <section class="grid grid--split">
+        <div class="glass-card glass-card--flush">
+          <div class="table-toolbar">
+            <div class="search-field" style="flex:1;min-width:220px">
+              <span data-icon="search" data-icon-size="16"></span>
+              <input type="search" placeholder="Rechercher un ingrédient, une référence…" data-table-search="#stock-table" data-empty-target="#stock-empty" aria-label="Rechercher un article de stock">
+            </div>
+            <select class="select" style="max-width:180px" aria-label="Filtrer par famille"><option>Toutes les familles</option><option>Frais</option><option>Sec</option><option>Surgelé</option><option>Boissons</option></select>
+            <select class="select" style="max-width:180px" aria-label="Filtrer par état"><option>Tous les états</option><option>En stock</option><option>Seuil bas</option><option>Rupture</option></select>
+          </div>
+          <div class="table-wrap">
+            <table class="table-premium" id="stock-table">
+              <thead><tr><th>Article</th><th>Famille</th><th>Unité</th><th style="min-width:170px">Niveau de stock</th><th>Seuil</th><th>État</th><th class="cell-num">Valeur</th><th></th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div id="stock-empty"><div class="empty-state">
+              <span class="empty-state__icon" data-icon="inventory" data-icon-size="22"></span>
+              <strong>Aucun article en stock</strong>
+              <p>Ajoutez vos ingrédients et consommables pour suivre les niveaux et les alertes.</p><button class="btn btn-primary btn--sm" type="button" data-modal-open="modal-stock" style="margin-top:8px">Entrée de stock</button>
+            </div></div>
+          <div class="pagination"><span>Aucun résultat à afficher</span><div class="pagination__pages"><button type="button" disabled>‹</button><button type="button" class="is-active">1</button><button type="button" disabled>›</button></div></div>
+        </div>
+
+        <div class="stack">
+          <div class="glass-card">
+            <div class="section-title"><h2>Alertes de stock</h2><span>Temps réel</span></div>
+            <div class="stack">
+              <div class="empty-state">
+              <span class="empty-state__icon" data-icon="alert" data-icon-size="22"></span>
+              <strong>Aucune alerte</strong>
+              <p>Les articles sous seuil ou en rupture apparaîtront ici automatiquement.</p>
+            </div>
+            </div>
+          </div>
+          <div class="glass-card">
+            <div class="section-title"><h2>Historique des mouvements</h2></div>
+            <div class="placeholder-zone" style="min-height:160px">Zone réservée aux entrées / sorties</div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modal-stock" hidden role="dialog" aria-modal="true" aria-labelledby="modal-stock-title">
+  <div class="modal-premium">
+    <header class="modal-premium__head">
+      <div><h2 id="modal-stock-title">Entrée de stock</h2><p>Enregistrez une réception de marchandise.</p></div>
+      <button class="icon-btn" type="button" data-modal-close aria-label="Fermer"><span data-icon="x" data-icon-size="16"></span></button>
+    </header>
+    <div class="modal-premium__body">
+      <div class="form-grid">
+        <div class="field"><label for="s-item">Article</label><input class="input" id="s-item" placeholder="Nom de l'article"></div>
+        <div class="field"><label for="s-family">Famille</label><select class="select" id="s-family"><option>Frais</option><option>Sec</option><option>Surgelé</option><option>Boissons</option></select></div>
+        <div class="field"><label for="s-qty">Quantité</label><input class="input" id="s-qty" type="number" min="0" placeholder="0"></div>
+        <div class="field"><label for="s-unit">Unité</label><select class="select" id="s-unit"><option>kg</option><option>L</option><option>pièce</option><option>carton</option></select></div>
+        <div class="field"><label for="s-threshold">Seuil d'alerte</label><input class="input" id="s-threshold" type="number" min="0" placeholder="0"></div>
+        <div class="field"><label for="s-cost">Coût unitaire (€)</label><input class="input" id="s-cost" inputmode="decimal" placeholder="0,00"></div>
+      </div>
+    </div>
+    <footer class="modal-premium__foot">
+      <button class="btn btn-secondary" type="button" data-modal-close>Annuler</button>
+      <button class="btn btn-primary" type="button" data-modal-close data-toast="Mouvement enregistré" data-toast-variant="success">Enregistrer</button>
+    </footer>
+  </div>
+</div>
+
+<script src="../assets/js/staff.js"></script>
+<script src="../assets/js/charts.js"></script>
+
+</body>
+</html>

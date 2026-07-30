@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caisse / POS · FOODLY Staff</title>
+<meta name="description" content="Interface de caisse FOODLY : catalogue, ticket, clavier numérique et paiement.">
+<link rel="icon" href="../favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/staff.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/animations.css">
+<link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body data-page="cashier" data-nav-active="cashier" data-page-title="Caisse / POS">
+<div class="app">
+  <div class="main">
+    <main class="content">
+      <header class="page-head">
+        <div>
+          <h1>Caisse / POS</h1>
+          <p>Encaissement rapide · catalogue, ticket, clavier et paiement</p>
+        </div>
+        <div class="page-head__actions"><button class="btn btn-secondary" type="button" data-action="clear-ticket"><span data-icon="refresh" data-icon-size="16"></span>Nouveau ticket</button>
+     <button class="btn btn-primary" type="button" data-modal-open="modal-line"><span data-icon="plus" data-icon-size="16"></span>Ligne manuelle</button></div>
+      </header>
+
+      <div class="pos-layout">
+        <section class="glass-card glass-card--flush">
+          <div class="glass-card__head">
+            <h2>Catalogue</h2>
+            <div class="segmented"><button type="button" class="is-active">Tout</button><button type="button">Entrées</button><button type="button">Plats</button><button type="button">Boissons</button><button type="button">Desserts</button></div>
+          </div>
+          <div class="glass-card__body">
+            <div class="search-field" style="width:100%;margin-bottom:16px">
+              <span data-icon="search" data-icon-size="16"></span>
+              <input type="search" placeholder="Rechercher un article…" aria-label="Rechercher un article du catalogue">
+            </div>
+            <div class="pos-catalog" data-pos-catalog></div>
+            <div class="empty-state">
+              <span class="empty-state__icon" data-icon="cashier" data-icon-size="22"></span>
+              <strong>Catalogue vide</strong>
+              <p>Connectez la carte du restaurant pour afficher les articles encaissables, ou saisissez une ligne manuelle.</p><button class="btn btn-secondary btn--sm" type="button" data-modal-open="modal-line" style="margin-top:8px">Ligne manuelle</button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="stack">
+          <section class="glass-card glass-card--flush ticket">
+            <div class="glass-card__head">
+              <h2>Ticket en cours</h2>
+              <span class="status-badge status-badge--neutral"><span data-line-count>0</span> ligne(s)</span>
+            </div>
+            <div class="ticket__lines" data-ticket-lines></div>
+            <div class="ticket__totals">
+              <dl>
+                <div class="kv"><dt>Sous-total</dt><dd data-total-sub>0,00 €</dd></div>
+                <div class="kv"><dt>TVA (10 %)</dt><dd data-total-vat>0,00 €</dd></div>
+                <div class="kv kv--total"><dt>Total</dt><dd data-total-all>0,00 €</dd></div>
+              </dl>
+            </div>
+          </section>
+
+          <section class="glass-card">
+            <div class="section-title"><h2>Montant reçu</h2><span>Rendu : <strong data-change>—</strong></span></div>
+            <div class="keypad" data-keypad>
+              <div class="keypad__display" data-keypad-display>0,00 €</div>
+              <button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button><button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button><button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button>
+              <button type="button" data-key=".">,</button>
+              <button type="button" data-key="0">0</button>
+              <button type="button" class="key--accent" data-key="back">←</button>
+              <button type="button" class="key--accent" data-key="clear" style="grid-column:1 / -1">Effacer</button>
+            </div>
+          </section>
+
+          <section class="glass-card">
+            <div class="section-title"><h2>Mode de paiement</h2></div>
+            <div class="pay-methods">
+              <button class="pay-method is-active" type="button" data-method="card"><span data-icon="card" data-icon-size="18"></span>Carte</button>
+              <button class="pay-method" type="button" data-method="cash"><span data-icon="cash" data-icon-size="18"></span>Espèces</button>
+              <button class="pay-method" type="button" data-method="meal"><span data-icon="note" data-icon-size="18"></span>Titre-resto</button>
+              <button class="pay-method" type="button" data-method="split"><span data-icon="users" data-icon-size="18"></span>Partagé</button>
+            </div>
+            <button class="btn btn-primary btn--lg btn--block" type="button" data-action="pay" style="margin-top:16px" disabled>
+              <span data-icon="check" data-icon-size="18"></span>Valider le paiement
+            </button>
+          </section>
+        </aside>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modal-line" hidden role="dialog" aria-modal="true" aria-labelledby="modal-line-title">
+  <div class="modal-premium">
+    <header class="modal-premium__head">
+      <div><h2 id="modal-line-title">Ligne manuelle</h2><p>Ajoutez un article libre au ticket.</p></div>
+      <button class="icon-btn" type="button" data-modal-close aria-label="Fermer"><span data-icon="x" data-icon-size="16"></span></button>
+    </header>
+    <form id="manual-line-form">
+      <div class="modal-premium__body">
+        <div class="field"><label for="ml-name">Libellé</label><input class="input" id="ml-name" name="name" required placeholder="Nom de l'article"></div>
+        <div class="form-grid">
+          <div class="field"><label for="ml-price">Prix unitaire (€)</label><input class="input" id="ml-price" name="price" inputmode="decimal" placeholder="0,00"></div>
+          <div class="field"><label for="ml-qty">Quantité</label><input class="input" id="ml-qty" name="qty" type="number" min="1" value="1"></div>
+        </div>
+      </div>
+      <footer class="modal-premium__foot">
+        <button class="btn btn-secondary" type="button" data-modal-close>Annuler</button>
+        <button class="btn btn-primary" type="submit">Ajouter au ticket</button>
+      </footer>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modal-payment" hidden role="dialog" aria-modal="true" aria-labelledby="modal-payment-title">
+  <div class="modal-premium">
+    <header class="modal-premium__head">
+      <div><h2 id="modal-payment-title">Paiement confirmé</h2><p>Ticket prêt à être imprimé ou envoyé.</p></div>
+      <button class="icon-btn" type="button" data-modal-close aria-label="Fermer"><span data-icon="x" data-icon-size="16"></span></button>
+    </header>
+    <div class="modal-premium__body">
+      <div class="pay-success">
+        <span class="pay-success__badge" data-icon="check" data-icon-size="30"></span>
+        <strong style="font-size:18px">Transaction réussie</strong>
+        <span class="faint" data-receipt-date></span>
+      </div>
+      <div class="receipt">
+        <div class="receipt__row"><span>FOODLY · Ticket</span><span data-receipt-lines>0</span></div>
+        <div class="receipt__row"><span>Mode</span><span data-receipt-method>—</span></div>
+        <div class="receipt__row"><span>Total</span><span data-receipt-total>0,00 €</span></div>
+        <div class="receipt__row"><span>Reçu</span><span data-receipt-tendered>0,00 €</span></div>
+        <div class="receipt__row"><span>Rendu</span><span data-receipt-change>0,00 €</span></div>
+      </div>
+    </div>
+    <footer class="modal-premium__foot">
+      <button class="btn btn-secondary" type="button" data-toast="Ticket envoyé à l'impression" data-toast-variant="info"><span data-icon="print" data-icon-size="16"></span>Imprimer</button>
+      <button class="btn btn-primary" type="button" data-action="new-sale">Nouvelle vente</button>
+    </footer>
+  </div>
+</div>
+
+<script src="../assets/js/staff.js"></script>
+<script src="../assets/js/charts.js"></script>
+<script src="../assets/js/cashier.js"></script>
+</body>
+</html>

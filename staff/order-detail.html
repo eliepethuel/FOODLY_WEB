@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Détail commande · FOODLY Staff</title>
+<meta name="description" content="Détail d'une commande FOODLY : timeline, articles, notes et actions.">
+<link rel="icon" href="../favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/staff.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/animations.css">
+<link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body data-page="order-detail" data-nav-active="orders" data-page-title="Détail commande" data-page-parent="Commandes" data-page-parent-href="orders.html">
+<div class="app">
+  <div class="main">
+    <main class="content">
+      <header class="page-head">
+        <div>
+          <h1>Détail de la commande</h1>
+          <p>Suivi complet, articles, notes et actions</p>
+        </div>
+        <div class="page-head__actions"><a class="btn btn-secondary" href="orders.html"><span data-icon="arrow_left" data-icon-size="16"></span>Retour</a>
+     <button class="btn btn-secondary" type="button" data-toast="Ticket envoyé à l'impression" data-toast-variant="info"><span data-icon="print" data-icon-size="16"></span>Imprimer</button>
+     <button class="btn btn-primary" type="button" data-toast="Commande mise à jour" data-toast-variant="success"><span data-icon="check" data-icon-size="16"></span>Valider</button></div>
+      </header>
+
+      <div class="detail-layout">
+        <div class="stack">
+          <section class="glass-card">
+            <div class="row row--between">
+              <div>
+                <p class="faint mono" style="font-size:12px">Référence non attribuée</p>
+                <h2 style="font-size:20px;font-weight:700;margin-top:2px">Commande</h2>
+              </div>
+              <span class="status-badge status-badge--neutral">Statut inconnu</span>
+            </div>
+            <div class="grid grid--3" style="margin-top:20px">
+              <div class="field"><label>Canal</label><p class="muted">—</p></div>
+              <div class="field"><label>Table / Client</label><p class="muted">—</p></div>
+              <div class="field"><label>Serveur</label><p class="muted">—</p></div>
+            </div>
+          </section>
+
+          <section class="glass-card glass-card--flush">
+            <div class="glass-card__head"><h2>Articles</h2><span class="faint" style="font-size:12px">0 ligne</span></div>
+            <div class="empty-state">
+              <span class="empty-state__icon" data-icon="orders" data-icon-size="22"></span>
+              <strong>Aucun article</strong>
+              <p>Les lignes de la commande s'afficheront ici une fois la source de données connectée.</p>
+            </div>
+          </section>
+
+          <section class="glass-card">
+            <div class="section-title"><h2>Notes & instructions</h2></div>
+            <div class="field">
+              <label for="order-note">Note interne</label>
+              <textarea class="textarea" id="order-note" placeholder="Allergies, préférences de cuisson, consignes de livraison…"></textarea>
+            </div>
+            <div class="row" style="margin-top:12px;justify-content:flex-end">
+              <button class="btn btn-primary btn--sm" type="button" data-toast="Note enregistrée" data-toast-variant="success">Enregistrer la note</button>
+            </div>
+          </section>
+        </div>
+
+        <aside class="stack">
+          <section class="glass-card">
+            <div class="section-title"><h2>Timeline</h2></div>
+            <ul class="timeline"><li class="timeline__item is-done"><span class="timeline__dot" data-icon="plus" data-icon-size="13"></span><div class="timeline__body"><strong>Commande créée</strong><span>En attente de données</span></div></li><li class="timeline__item "><span class="timeline__dot" data-icon="kitchen" data-icon-size="13"></span><div class="timeline__body"><strong>Envoyée en cuisine</strong><span>En attente de données</span></div></li><li class="timeline__item "><span class="timeline__dot" data-icon="check" data-icon-size="13"></span><div class="timeline__body"><strong>Préparation terminée</strong><span>En attente de données</span></div></li><li class="timeline__item "><span class="timeline__dot" data-icon="tables" data-icon-size="13"></span><div class="timeline__body"><strong>Servie</strong><span>En attente de données</span></div></li><li class="timeline__item "><span class="timeline__dot" data-icon="euro" data-icon-size="13"></span><div class="timeline__body"><strong>Payée</strong><span>En attente de données</span></div></li></ul>
+          </section>
+
+          <section class="glass-card">
+            <div class="section-title"><h2>Récapitulatif</h2></div>
+            <dl>
+              <div class="kv"><dt>Sous-total</dt><dd>—</dd></div>
+              <div class="kv"><dt>Remises</dt><dd>—</dd></div>
+              <div class="kv"><dt>TVA</dt><dd>—</dd></div>
+              <div class="kv"><dt>Service</dt><dd>—</dd></div>
+              <div class="kv kv--total"><dt>Total</dt><dd>—</dd></div>
+            </dl>
+          </section>
+
+          <section class="glass-card">
+            <div class="section-title"><h2>Actions</h2></div>
+            <div class="stack">
+              <button class="btn btn-primary btn--block" type="button" data-toast="Envoyé en cuisine" data-toast-variant="success"><span data-icon="kitchen" data-icon-size="16"></span>Envoyer en cuisine</button>
+              <button class="btn btn-secondary btn--block" type="button" data-toast="Redirection caisse" data-toast-variant="info"><span data-icon="cashier" data-icon-size="16"></span>Encaisser</button>
+              <button class="btn btn-danger btn--block" type="button" data-modal-open="modal-cancel"><span data-icon="x" data-icon-size="16"></span>Annuler la commande</button>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modal-cancel" hidden role="dialog" aria-modal="true" aria-labelledby="modal-cancel-title">
+  <div class="modal-premium">
+    <header class="modal-premium__head">
+      <div><h2 id="modal-cancel-title">Annuler la commande</h2><p>Cette action nécessitera une validation manager.</p></div>
+      <button class="icon-btn" type="button" data-modal-close aria-label="Fermer"><span data-icon="x" data-icon-size="16"></span></button>
+    </header>
+    <div class="modal-premium__body">
+      <div class="field"><label for="cancel-reason">Motif d'annulation</label>
+        <select class="select" id="cancel-reason"><option>Erreur de saisie</option><option>Demande client</option><option>Rupture de stock</option><option>Autre</option></select>
+      </div>
+      <div class="field"><label for="cancel-note">Commentaire</label><textarea class="textarea" id="cancel-note" placeholder="Précisez le contexte de l'annulation"></textarea></div>
+    </div>
+    <footer class="modal-premium__foot">
+      <button class="btn btn-secondary" type="button" data-modal-close>Revenir</button>
+      <button class="btn btn-danger" type="button" data-modal-close data-toast="Commande annulée" data-toast-variant="danger">Confirmer l'annulation</button>
+    </footer>
+  </div>
+</div>
+
+<script src="../assets/js/staff.js"></script>
+<script src="../assets/js/charts.js"></script>
+
+</body>
+</html>

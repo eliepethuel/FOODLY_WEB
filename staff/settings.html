@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paramètres · FOODLY Staff</title>
+<meta name="description" content="Paramètres FOODLY : restaurant, utilisateurs, notifications et apparence.">
+<link rel="icon" href="../favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/staff.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/animations.css">
+<link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body data-page="settings" data-nav-active="settings" data-page-title="Paramètres">
+<div class="app">
+  <div class="main">
+    <main class="content">
+      <header class="page-head">
+        <div>
+          <h1>Paramètres</h1>
+          <p>Configuration du restaurant, des équipes et de l'interface</p>
+        </div>
+        <div class="page-head__actions"><button class="btn btn-secondary" type="button">Annuler</button>
+     <button class="btn btn-primary" type="button" data-toast="Paramètres enregistrés" data-toast-variant="success"><span data-icon="check" data-icon-size="16"></span>Enregistrer</button></div>
+      </header>
+
+      <div class="settings-layout">
+        <nav class="settings-nav" aria-label="Sections des paramètres">
+          <button type="button" class="is-active" data-panel="restaurant" data-panel-scope=".settings-content">Restaurant</button>
+          <button type="button" data-panel="users" data-panel-scope=".settings-content">Utilisateurs & rôles</button>
+          <button type="button" data-panel="notifications" data-panel-scope=".settings-content">Notifications</button>
+          <button type="button" data-panel="appearance" data-panel-scope=".settings-content">Apparence</button>
+        </nav>
+
+        <div class="settings-content stack">
+          <section class="glass-card settings-panel" data-panel-id="restaurant">
+            <div class="section-title"><h2>Informations du restaurant</h2><span>Visible sur les tickets</span></div>
+            <div class="form-grid">
+              <div class="field"><label for="st-name">Nom commercial</label><input class="input" id="st-name" placeholder="Nom du restaurant"></div>
+              <div class="field"><label for="st-phone">Téléphone</label><input class="input" id="st-phone" type="tel" placeholder="Numéro de contact"></div>
+              <div class="field"><label for="st-address">Adresse</label><input class="input" id="st-address" placeholder="Adresse complète"></div>
+              <div class="field"><label for="st-vat">Numéro de TVA</label><input class="input" id="st-vat" placeholder="Identifiant fiscal"></div>
+              <div class="field"><label for="st-currency">Devise</label><select class="select" id="st-currency"><option>EUR (€)</option><option>USD ($)</option><option>MAD (DH)</option><option>CHF</option></select></div>
+              <div class="field"><label for="st-tz">Fuseau horaire</label><select class="select" id="st-tz"><option>Europe/Paris</option><option>Europe/Bruxelles</option><option>Africa/Casablanca</option><option>UTC</option></select></div>
+            </div>
+            <hr class="divider" style="margin:20px 0">
+            <div class="section-title"><h2>Horaires de service</h2></div>
+            <div class="placeholder-zone">Zone réservée à la grille horaire</div>
+          </section>
+
+          <section class="glass-card glass-card--flush settings-panel" data-panel-id="users" hidden>
+            <div class="glass-card__head">
+              <h2>Utilisateurs & rôles</h2>
+              <button class="btn btn-primary btn--sm" type="button" data-toast="Invitation prête" data-toast-variant="info"><span data-icon="plus" data-icon-size="14"></span>Inviter</button>
+            </div>
+            <div class="table-wrap">
+              <table class="table-premium" id="users-table">
+                <thead><tr><th>Membre</th><th>Rôle</th><th>Accès</th><th>Dernière connexion</th><th></th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <div class="empty-state">
+              <span class="empty-state__icon" data-icon="users" data-icon-size="22"></span>
+              <strong>Aucun utilisateur</strong>
+              <p>Invitez vos serveurs, cuisiniers, caissiers et managers pour leur attribuer un rôle.</p>
+            </div>
+          </section>
+
+          <section class="glass-card settings-panel" data-panel-id="notifications" hidden>
+            <div class="section-title"><h2>Notifications</h2><span>Par canal</span></div>
+            <div class="stack">
+              <label class="switch"><input type="checkbox" checked><span class="switch__track"></span><span>Nouvelle commande en cuisine</span></label>
+              <label class="switch"><input type="checkbox" checked><span class="switch__track"></span><span>Ticket en retard</span></label>
+              <label class="switch"><input type="checkbox"><span class="switch__track"></span><span>Seuil de stock atteint</span></label>
+              <label class="switch"><input type="checkbox"><span class="switch__track"></span><span>Nouvelle réservation</span></label>
+              <label class="switch"><input type="checkbox" checked><span class="switch__track"></span><span>Clôture de caisse</span></label>
+            </div>
+            <hr class="divider" style="margin:20px 0">
+            <div class="form-grid">
+              <div class="field"><label for="n-mail">E-mail de notification</label><input class="input" id="n-mail" type="email" placeholder="adresse@exemple.com"></div>
+              <div class="field"><label for="n-delay">Seuil de retard (min)</label><input class="input" id="n-delay" type="number" min="1" placeholder="15"></div>
+            </div>
+          </section>
+
+          <section class="glass-card settings-panel" data-panel-id="appearance" hidden>
+            <div class="section-title"><h2>Apparence</h2><span>Préférence enregistrée localement</span></div>
+            <div class="theme-swatches">
+              <button class="theme-swatch theme-swatch--dark" type="button" data-theme-swatch="dark">Sombre</button>
+              <button class="theme-swatch theme-swatch--light" type="button" data-theme-swatch="light">Clair</button>
+            </div>
+            <hr class="divider" style="margin:20px 0">
+            <div class="stack">
+              <label class="switch"><input type="checkbox" checked><span class="switch__track"></span><span>Animations d'interface</span></label>
+              <label class="switch"><input type="checkbox"><span class="switch__track"></span><span>Mode compact (densité élevée)</span></label>
+              <label class="switch"><input type="checkbox" checked><span class="switch__track"></span><span>Barre latérale repliée par défaut sur tablette</span></label>
+            </div>
+          </section>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script src="../assets/js/staff.js"></script>
+<script src="../assets/js/charts.js"></script>
+
+</body>
+</html>

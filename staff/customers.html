@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clients · FOODLY Staff</title>
+<meta name="description" content="Base clients FOODLY : recherche, segments, profil et historique de commandes.">
+<link rel="icon" href="../favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/staff.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/animations.css">
+<link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body data-page="customers" data-nav-active="customers" data-page-title="Clients">
+<div class="app">
+  <div class="main">
+    <main class="content">
+      <header class="page-head">
+        <div>
+          <h1>Clients</h1>
+          <p>Base clients, historique de commandes et fidélité</p>
+        </div>
+        <div class="page-head__actions"><button class="btn btn-secondary" type="button" data-toast="Export client lancé" data-toast-variant="info"><span data-icon="download" data-icon-size="16"></span>Exporter</button>
+     <button class="btn btn-primary" type="button" data-modal-open="modal-customer"><span data-icon="plus" data-icon-size="16"></span>Nouveau client</button></div>
+      </header>
+
+      <section class="grid grid--kpi" data-stagger>
+        <article class="glass-card kpi-card"><div class="kpi-card__top"><span class="kpi-card__label">Clients enregistrés</span><span class="kpi-card__icon" data-icon="customers"></span></div><p class="kpi-card__value"><span data-count="0">0</span><span class="unit"></span></p><div class="kpi-card__foot"><span class="trend trend--flat"><span data-icon="trend_up" data-icon-size="13"></span>0 %</span><span>vs période précédente</span></div></article><article class="glass-card kpi-card"><div class="kpi-card__top"><span class="kpi-card__label">Nouveaux ce mois</span><span class="kpi-card__icon" data-icon="plus"></span></div><p class="kpi-card__value"><span data-count="0">0</span><span class="unit"></span></p><div class="kpi-card__foot"><span class="trend trend--flat"><span data-icon="trend_up" data-icon-size="13"></span>0 %</span><span>vs période précédente</span></div></article><article class="glass-card kpi-card"><div class="kpi-card__top"><span class="kpi-card__label">Clients fidèles</span><span class="kpi-card__icon" data-icon="star"></span></div><p class="kpi-card__value"><span data-count="0">0</span><span class="unit"></span></p><div class="kpi-card__foot"><span class="trend trend--flat"><span data-icon="trend_up" data-icon-size="13"></span>0 %</span><span>vs période précédente</span></div></article><article class="glass-card kpi-card"><div class="kpi-card__top"><span class="kpi-card__label">Panier moyen</span><span class="kpi-card__icon" data-icon="cart"></span></div><p class="kpi-card__value"><span data-count="0">0</span><span class="unit"> €</span></p><div class="kpi-card__foot"><span class="trend trend--flat"><span data-icon="trend_up" data-icon-size="13"></span>0 %</span><span>vs période précédente</span></div></article>
+      </section>
+
+      <div class="customer-layout">
+        <section class="glass-card glass-card--flush">
+          <div class="table-toolbar">
+            <div class="search-field" style="flex:1;min-width:220px">
+              <span data-icon="search" data-icon-size="16"></span>
+              <input type="search" placeholder="Rechercher un client, un téléphone, un e-mail…" data-table-search="#customers-table" data-empty-target="#customers-empty" aria-label="Rechercher un client">
+            </div>
+            <select class="select" style="max-width:180px" aria-label="Filtrer par segment"><option>Tous les segments</option><option>Nouveau</option><option>Régulier</option><option>VIP</option><option>Inactif</option></select>
+          </div>
+          <div class="table-wrap">
+            <table class="table-premium" id="customers-table">
+              <thead><tr><th>Client</th><th>Contact</th><th>Segment</th><th class="cell-num">Commandes</th><th class="cell-num">Total dépensé</th><th>Dernière visite</th><th></th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div id="customers-empty"><div class="empty-state">
+              <span class="empty-state__icon" data-icon="customers" data-icon-size="22"></span>
+              <strong>Aucun client</strong>
+              <p>Les fiches clients créées en caisse ou lors des réservations apparaîtront ici.</p><button class="btn btn-primary btn--sm" type="button" data-modal-open="modal-customer" style="margin-top:8px">Nouveau client</button>
+            </div></div>
+          <div class="pagination"><span>Aucun résultat à afficher</span><div class="pagination__pages"><button type="button" disabled>‹</button><button type="button" class="is-active">1</button><button type="button" disabled>›</button></div></div>
+        </section>
+
+        <aside class="stack">
+          <section class="glass-card">
+            <div class="profile-head">
+              <span class="avatar" aria-hidden="true">—</span>
+              <div><strong style="font-size:16px">Aucun client sélectionné</strong><p class="faint" style="font-size:12px">Sélectionnez une fiche pour voir le détail</p></div>
+              <span class="status-badge status-badge--neutral">Segment inconnu</span>
+            </div>
+            <div class="stat-trio">
+              <div><strong>—</strong><span>Commandes</span></div>
+              <div><strong>—</strong><span>Panier moyen</span></div>
+              <div><strong>—</strong><span>Points fidélité</span></div>
+            </div>
+          </section>
+          <section class="glass-card">
+            <div class="section-title"><h2>Historique</h2></div>
+            <div class="empty-state">
+              <span class="empty-state__icon" data-icon="clock" data-icon-size="22"></span>
+              <strong>Aucun historique</strong>
+              <p>Les commandes du client sélectionné s'afficheront dans cette zone.</p>
+            </div>
+          </section>
+          <section class="glass-card">
+            <div class="section-title"><h2>Préférences & notes</h2></div>
+            <div class="placeholder-zone">Zone réservée aux préférences client</div>
+          </section>
+        </aside>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modal-customer" hidden role="dialog" aria-modal="true" aria-labelledby="modal-customer-title">
+  <div class="modal-premium">
+    <header class="modal-premium__head">
+      <div><h2 id="modal-customer-title">Nouveau client</h2><p>Créez une fiche client réutilisable en caisse.</p></div>
+      <button class="icon-btn" type="button" data-modal-close aria-label="Fermer"><span data-icon="x" data-icon-size="16"></span></button>
+    </header>
+    <div class="modal-premium__body">
+      <div class="form-grid">
+        <div class="field"><label for="cu-first">Prénom</label><input class="input" id="cu-first" placeholder="Prénom"></div>
+        <div class="field"><label for="cu-last">Nom</label><input class="input" id="cu-last" placeholder="Nom"></div>
+        <div class="field"><label for="cu-phone">Téléphone</label><input class="input" id="cu-phone" type="tel" placeholder="Numéro de contact"></div>
+        <div class="field"><label for="cu-mail">E-mail</label><input class="input" id="cu-mail" type="email" placeholder="adresse@exemple.com"></div>
+      </div>
+      <div class="field"><label for="cu-note">Notes</label><textarea class="textarea" id="cu-note" placeholder="Allergies, préférences de table, remarques"></textarea></div>
+      <label class="switch"><input type="checkbox"><span class="switch__track"></span><span>Inscrire au programme de fidélité</span></label>
+    </div>
+    <footer class="modal-premium__foot">
+      <button class="btn btn-secondary" type="button" data-modal-close>Annuler</button>
+      <button class="btn btn-primary" type="button" data-modal-close data-toast="Client créé" data-toast-variant="success">Créer la fiche</button>
+    </footer>
+  </div>
+</div>
+
+<script src="../assets/js/staff.js"></script>
+<script src="../assets/js/charts.js"></script>
+
+</body>
+</html>

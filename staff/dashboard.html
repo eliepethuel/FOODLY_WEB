@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tableau de bord · FOODLY Staff</title>
+<meta name="description" content="Vue d'ensemble du service FOODLY : indicateurs, activité et actions rapides.">
+<link rel="icon" href="../favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/staff.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/animations.css">
+<link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body data-page="dashboard" data-nav-active="dashboard" data-page-title="Tableau de bord">
+<div class="app">
+  <div class="main">
+    <main class="content">
+      <header class="page-head">
+        <div>
+          <h1>Tableau de bord</h1>
+          <p><span data-clock>Service en cours</span></p>
+        </div>
+        <div class="page-head__actions"><button class="btn btn-secondary" type="button" data-action="refresh-dashboard"><span data-icon="refresh" data-icon-size="16"></span>Actualiser</button>
+     <a class="btn btn-primary" href="cashier.html"><span data-icon="plus" data-icon-size="16"></span>Nouvelle vente</a></div>
+      </header>
+
+      <section class="grid grid--kpi" data-stagger aria-label="Indicateurs clés">
+        
+        <article class="glass-card kpi-card hover-lift">
+          <div class="kpi-card__top">
+            <span class="kpi-card__label">Chiffre d'affaires</span>
+            <span class="kpi-card__icon" data-icon="euro"></span>
+          </div>
+          <p class="kpi-card__value"><span data-count="0" data-decimals="2">0</span><span class="unit"> €</span></p>
+          <div class="kpi-card__foot">
+            <span class="trend trend--flat"><span data-icon="trend_up" data-icon-size="13"></span>0 %</span>
+            <span>vs période précédente</span>
+          </div>
+          <div class="kpi-card__spark" data-chart="spark"></div>
+        </article>
+        
+        <article class="glass-card kpi-card hover-lift">
+          <div class="kpi-card__top">
+            <span class="kpi-card__label">Commandes servies</span>
+            <span class="kpi-card__icon" data-icon="orders"></span>
+          </div>
+          <p class="kpi-card__value"><span data-count="0" data-decimals="0">0</span><span class="unit"></span></p>
+          <div class="kpi-card__foot">
+            <span class="trend trend--flat"><span data-icon="trend_up" data-icon-size="13"></span>0 %</span>
+            <span>vs période précédente</span>
+          </div>
+          <div class="kpi-card__spark" data-chart="spark"></div>
+        </article>
+        
+        <article class="glass-card kpi-card hover-lift">
+          <div class="kpi-card__top">
+            <span class="kpi-card__label">Ticket moyen</span>
+            <span class="kpi-card__icon" data-icon="cart"></span>
+          </div>
+          <p class="kpi-card__value"><span data-count="0" data-decimals="2">0</span><span class="unit"> €</span></p>
+          <div class="kpi-card__foot">
+            <span class="trend trend--flat"><span data-icon="trend_up" data-icon-size="13"></span>0 %</span>
+            <span>vs période précédente</span>
+          </div>
+          <div class="kpi-card__spark" data-chart="spark"></div>
+        </article>
+        
+        <article class="glass-card kpi-card hover-lift">
+          <div class="kpi-card__top">
+            <span class="kpi-card__label">Couverts</span>
+            <span class="kpi-card__icon" data-icon="users"></span>
+          </div>
+          <p class="kpi-card__value"><span data-count="0" data-decimals="0">0</span><span class="unit"></span></p>
+          <div class="kpi-card__foot">
+            <span class="trend trend--flat"><span data-icon="trend_up" data-icon-size="13"></span>0 %</span>
+            <span>vs période précédente</span>
+          </div>
+          <div class="kpi-card__spark" data-chart="spark"></div>
+        </article>
+      </section>
+
+      <section class="grid grid--split">
+        <div class="glass-card glass-card--flush reveal">
+          <div class="glass-card__head">
+            <div><h2>Chiffre d'affaires</h2><p class="faint" style="font-size:12px">Évolution sur la période sélectionnée</p></div>
+            <div class="segmented" role="tablist">
+              <button type="button" class="is-active">Jour</button>
+              <button type="button">Semaine</button>
+              <button type="button">Mois</button>
+            </div>
+          </div>
+          <div class="glass-card__body">
+            <div class="chart-box" data-chart="line" data-labels="00h,04h,08h,12h,16h,20h,24h"></div>
+            <div class="chart-legend" style="margin-top:12px">
+              <span><i style="background:#ff6b00"></i>Encaissements</span>
+              <span><i style="background:#4d9cff"></i>Objectif</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card glass-card--flush reveal">
+          <div class="glass-card__head"><h2>Répartition des ventes</h2></div>
+          <div class="glass-card__body">
+            <div class="chart-box chart-box--sm" data-chart="donut" data-center="—" data-center-sub="aucune donnée"></div>
+            <div class="chart-legend" style="margin-top:12px;justify-content:center">
+              <span><i style="background:#ff6b00"></i>Sur place</span>
+              <span><i style="background:#ff8a33"></i>À emporter</span>
+              <span><i style="background:#4d9cff"></i>Livraison</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid grid--split">
+        <div class="glass-card glass-card--flush reveal" data-skeleton-group>
+          <div class="glass-card__head">
+            <h2>Activité récente</h2>
+            <a class="btn btn-ghost btn--sm" href="orders.html">Tout voir<span data-icon="arrow_right" data-icon-size="14"></span></a>
+          </div>
+          <div class="activity-feed">
+            <div class="list-row"><span class="skeleton skeleton--circle"></span><span class="list-row__main"><span class="skeleton skeleton--text" style="width:40%"></span><span class="skeleton skeleton--text skeleton--line-sm"></span></span></div>
+            <div class="list-row"><span class="skeleton skeleton--circle"></span><span class="list-row__main"><span class="skeleton skeleton--text" style="width:55%"></span><span class="skeleton skeleton--text skeleton--line-sm"></span></span></div>
+            <div class="list-row"><span class="skeleton skeleton--circle"></span><span class="list-row__main"><span class="skeleton skeleton--text" style="width:48%"></span><span class="skeleton skeleton--text skeleton--line-sm"></span></span></div>
+            <div data-empty hidden>
+              <div class="empty-state">
+                <span class="empty-state__icon" data-icon="clock" data-icon-size="22"></span>
+                <strong>Aucune activité enregistrée</strong>
+                <p>Les événements de service (commandes, encaissements, tables) s'afficheront ici en temps réel.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack">
+          <div class="glass-card reveal">
+            <div class="section-title"><h2>Actions rapides</h2></div>
+            <div class="quick-actions" data-stagger>
+              <a class="quick-action" href="cashier.html"><span class="quick-action__icon" data-icon="cashier" data-icon-size="17"></span><span><strong>Encaisser</strong><span>Ouvrir la caisse</span></span></a>
+              <a class="quick-action" href="kitchen.html"><span class="quick-action__icon" data-icon="kitchen" data-icon-size="17"></span><span><strong>Cuisine</strong><span>Suivi des tickets</span></span></a>
+              <a class="quick-action" href="tables.html"><span class="quick-action__icon" data-icon="tables" data-icon-size="17"></span><span><strong>Plan de salle</strong><span>États des tables</span></span></a>
+              <a class="quick-action" href="reservations.html"><span class="quick-action__icon" data-icon="reservations" data-icon-size="17"></span><span><strong>Réserver</strong><span>Nouvelle réservation</span></span></a>
+            </div>
+          </div>
+
+          <div class="glass-card reveal">
+            <div class="section-title"><h2>Charge de service</h2><span>Temps réel</span></div>
+            <div class="stack">
+              <div>
+                <div class="row row--between" style="font-size:12px"><span class="muted">Cuisine</span><span class="mono faint">0 %</span></div>
+                <div class="progress" style="margin-top:6px"><div class="progress__bar" data-value="0"></div></div>
+              </div>
+              <div>
+                <div class="row row--between" style="font-size:12px"><span class="muted">Salle</span><span class="mono faint">0 %</span></div>
+                <div class="progress progress--success" style="margin-top:6px"><div class="progress__bar" data-value="0"></div></div>
+              </div>
+              <div>
+                <div class="row row--between" style="font-size:12px"><span class="muted">Livraison</span><span class="mono faint">0 %</span></div>
+                <div class="progress progress--warning" style="margin-top:6px"><div class="progress__bar" data-value="0"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script src="../assets/js/staff.js"></script>
+<script src="../assets/js/charts.js"></script>
+<script src="../assets/js/dashboard.js"></script>
+</body>
+</html>

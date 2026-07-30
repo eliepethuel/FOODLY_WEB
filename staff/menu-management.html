@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carte & menus · FOODLY Staff</title>
+<meta name="description" content="Gestion de la carte FOODLY : catégories, plats, médias et disponibilité.">
+<link rel="icon" href="../favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/staff.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/animations.css">
+<link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body data-page="menu-management" data-nav-active="menu-management" data-page-title="Carte & menus">
+<div class="app">
+  <div class="main">
+    <main class="content">
+      <header class="page-head">
+        <div>
+          <h1>Carte & menus</h1>
+          <p>Gestion des catégories, des plats et de leur disponibilité</p>
+        </div>
+        <div class="page-head__actions"><button class="btn btn-secondary" type="button" data-modal-open="modal-category"><span data-icon="grid" data-icon-size="16"></span>Nouvelle catégorie</button>
+     <button class="btn btn-primary" type="button" data-modal-open="modal-dish"><span data-icon="plus" data-icon-size="16"></span>Nouveau plat</button></div>
+      </header>
+
+      <section class="glass-card">
+        <div class="row row--between">
+          <div class="row" data-chip-group>
+            <button class="chip is-active" type="button" data-filter="all">Toutes les catégories</button>
+            <button class="chip" type="button" data-filter="entrees">Entrées</button>
+            <button class="chip" type="button" data-filter="plats">Plats</button>
+            <button class="chip" type="button" data-filter="desserts">Desserts</button>
+            <button class="chip" type="button" data-filter="boissons">Boissons</button>
+          </div>
+          <div class="search-field" style="min-width:220px">
+            <span data-icon="search" data-icon-size="16"></span>
+            <input type="search" placeholder="Rechercher un plat…" aria-label="Rechercher un plat">
+          </div>
+        </div>
+      </section>
+
+      <section class="glass-card glass-card--flush">
+        <div class="glass-card__head"><h2>Plats</h2><span class="faint" style="font-size:12px">0 élément</span></div>
+        <div class="glass-card__body">
+          <div class="menu-grid"></div>
+          <div class="empty-state">
+              <span class="empty-state__icon" data-icon="menu" data-icon-size="22"></span>
+              <strong>Aucun plat enregistré</strong>
+              <p>Créez votre première catégorie puis ajoutez les plats de la carte.</p><button class="btn btn-primary btn--sm" type="button" data-modal-open="modal-dish" style="margin-top:8px">Nouveau plat</button>
+            </div>
+        </div>
+      </section>
+
+      <section class="grid grid--2">
+        <div class="glass-card">
+          <div class="section-title"><h2>Médias</h2><span>Formats JPG, PNG, WebP</span></div>
+          <div class="dropzone" data-dropzone>
+            <span data-icon="upload" data-icon-size="24"></span>
+            <strong style="color:var(--text);font-size:13px">Déposez une image ou cliquez pour parcourir</strong>
+            <span style="font-size:12px">Résolution recommandée : 1200 × 800 px</span>
+          </div>
+        </div>
+        <div class="glass-card">
+          <div class="section-title"><h2>Structure de la carte</h2></div>
+          <div class="placeholder-zone" style="min-height:150px">Zone réservée à l'ordonnancement des catégories</div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modal-dish" hidden role="dialog" aria-modal="true" aria-labelledby="modal-dish-title">
+  <div class="modal-premium modal-premium--wide">
+    <header class="modal-premium__head">
+      <div><h2 id="modal-dish-title">Nouveau plat</h2><p>Renseignez les informations affichées sur la carte.</p></div>
+      <button class="icon-btn" type="button" data-modal-close aria-label="Fermer"><span data-icon="x" data-icon-size="16"></span></button>
+    </header>
+    <div class="modal-premium__body">
+      <div class="form-grid">
+        <div class="field"><label for="d-name">Nom du plat</label><input class="input" id="d-name" placeholder="Intitulé affiché"></div>
+        <div class="field"><label for="d-cat">Catégorie</label><select class="select" id="d-cat"><option>Entrées</option><option>Plats</option><option>Desserts</option><option>Boissons</option></select></div>
+        <div class="field"><label for="d-price">Prix TTC (€)</label><input class="input" id="d-price" inputmode="decimal" placeholder="0,00"></div>
+        <div class="field"><label for="d-prep">Temps de préparation (min)</label><input class="input" id="d-prep" type="number" min="0" placeholder="0"></div>
+      </div>
+      <div class="field"><label for="d-desc">Description</label><textarea class="textarea" id="d-desc" placeholder="Composition, provenance, allergènes"></textarea></div>
+      <div class="dropzone"><span data-icon="image" data-icon-size="24"></span><strong style="color:var(--text);font-size:13px">Ajouter une photo</strong><span style="font-size:12px">Glissez le fichier ici</span></div>
+      <label class="switch"><input type="checkbox" checked><span class="switch__track"></span><span>Disponible à la vente</span></label>
+    </div>
+    <footer class="modal-premium__foot">
+      <button class="btn btn-secondary" type="button" data-modal-close>Annuler</button>
+      <button class="btn btn-primary" type="button" data-modal-close data-toast="Plat enregistré" data-toast-variant="success">Enregistrer</button>
+    </footer>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modal-category" hidden role="dialog" aria-modal="true" aria-labelledby="modal-category-title">
+  <div class="modal-premium">
+    <header class="modal-premium__head">
+      <div><h2 id="modal-category-title">Nouvelle catégorie</h2><p>Organisez la carte par sections.</p></div>
+      <button class="icon-btn" type="button" data-modal-close aria-label="Fermer"><span data-icon="x" data-icon-size="16"></span></button>
+    </header>
+    <div class="modal-premium__body">
+      <div class="field"><label for="c-name">Nom de la catégorie</label><input class="input" id="c-name" placeholder="Ex. : Entrées"></div>
+      <div class="field"><label for="c-order">Position</label><input class="input" id="c-order" type="number" min="1" placeholder="1"></div>
+    </div>
+    <footer class="modal-premium__foot">
+      <button class="btn btn-secondary" type="button" data-modal-close>Annuler</button>
+      <button class="btn btn-primary" type="button" data-modal-close data-toast="Catégorie créée" data-toast-variant="success">Créer</button>
+    </footer>
+  </div>
+</div>
+
+<script src="../assets/js/staff.js"></script>
+<script src="../assets/js/charts.js"></script>
+
+</body>
+</html>

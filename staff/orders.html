@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commandes · FOODLY Staff</title>
+<meta name="description" content="Tableau premium des commandes FOODLY avec filtres, recherche et pagination.">
+<link rel="icon" href="../favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/staff.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/animations.css">
+<link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body data-page="orders" data-nav-active="orders" data-page-title="Commandes">
+<div class="app">
+  <div class="main">
+    <main class="content">
+      <header class="page-head">
+        <div>
+          <h1>Commandes</h1>
+          <p>Historique et suivi de toutes les commandes du restaurant</p>
+        </div>
+        <div class="page-head__actions"><button class="btn btn-secondary" type="button" data-toast="Export lancé" data-toast-variant="info" data-toast-message="Le fichier sera disponible une fois la source connectée."><span data-icon="download" data-icon-size="16"></span>Exporter</button>
+     <a class="btn btn-primary" href="cashier.html"><span data-icon="plus" data-icon-size="16"></span>Créer une commande</a></div>
+      </header>
+
+      <section class="grid grid--kpi" data-stagger>
+        <article class="glass-card kpi-card"><div class="kpi-card__top"><span class="kpi-card__label">Total commandes</span><span class="kpi-card__icon" data-icon="orders"></span></div><p class="kpi-card__value"><span data-count="0">0</span></p><div class="kpi-card__foot"><span>Sur la période</span></div></article>
+        <article class="glass-card kpi-card"><div class="kpi-card__top"><span class="kpi-card__label">En cours</span><span class="kpi-card__icon" data-icon="timer"></span></div><p class="kpi-card__value"><span data-count="0">0</span></p><div class="kpi-card__foot"><span>Non finalisées</span></div></article>
+        <article class="glass-card kpi-card"><div class="kpi-card__top"><span class="kpi-card__label">Encaissées</span><span class="kpi-card__icon" data-icon="euro"></span></div><p class="kpi-card__value"><span data-count="0">0</span></p><div class="kpi-card__foot"><span>Paiement confirmé</span></div></article>
+        <article class="glass-card kpi-card"><div class="kpi-card__top"><span class="kpi-card__label">Annulées</span><span class="kpi-card__icon" data-icon="x"></span></div><p class="kpi-card__value"><span data-count="0">0</span></p><div class="kpi-card__foot"><span>Taux d'annulation</span></div></article>
+      </section>
+
+      <section class="glass-card glass-card--flush">
+        <div class="table-toolbar">
+          <div class="search-field" style="flex:1;min-width:220px">
+            <span data-icon="search" data-icon-size="16"></span>
+            <input type="search" placeholder="Rechercher une commande, un client, une table…" data-table-search="#orders-table" data-empty-target="#orders-empty" aria-label="Rechercher une commande">
+          </div>
+          <select class="select" style="max-width:170px" aria-label="Filtrer par statut">
+            <option>Tous les statuts</option><option>Nouvelle</option><option>En préparation</option><option>Prête</option><option>Servie</option><option>Payée</option><option>Annulée</option>
+          </select>
+          <select class="select" style="max-width:170px" aria-label="Filtrer par canal">
+            <option>Tous les canaux</option><option>Sur place</option><option>À emporter</option><option>Livraison</option>
+          </select>
+          <button class="btn btn-secondary" type="button"><span data-icon="filter" data-icon-size="16"></span>Filtres</button>
+        </div>
+        <div class="table-wrap">
+          <table class="table-premium" id="orders-table">
+            <thead><tr>
+              <th style="width:38px"><input type="checkbox" aria-label="Tout sélectionner"></th>
+              <th>Référence</th><th>Canal</th><th>Table / Client</th><th>Articles</th><th>Statut</th><th>Heure</th><th class="cell-num">Total</th><th></th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div id="orders-empty"><div class="empty-state">
+              <span class="empty-state__icon" data-icon="orders" data-icon-size="22"></span>
+              <strong>Aucune commande</strong>
+              <p>Les commandes créées en salle, en caisse ou en ligne apparaîtront dans ce tableau.</p><a class="btn btn-primary btn--sm" href="cashier.html" style="margin-top:8px">Créer une commande</a>
+            </div></div>
+        <div class="pagination">
+          <span>Aucun résultat à afficher</span>
+          <div class="pagination__pages">
+            <button type="button" aria-label="Page précédente" disabled>‹</button>
+            <button type="button" class="is-active">1</button>
+            <button type="button" aria-label="Page suivante" disabled>›</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script src="../assets/js/staff.js"></script>
+<script src="../assets/js/charts.js"></script>
+
+</body>
+</html>
