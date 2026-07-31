@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr" data-protected>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Historique de mes commandes — FOODLY</title>
+<meta name="description" content="Retrouvez toutes vos commandes FOODLY, téléchargez vos factures et recommandez vos plats favoris en un clic.">
+<meta property="og:title" content="Historique de mes commandes — FOODLY">
+<meta property="og:description" content="Historique FOODLY : statut, facture et bouton recommander pour chaque commande.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="js/auth.js"></script>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/public.css">
+</head>
+<body data-page="orders" class="page-enter">
+<div data-header></div>
+
+<main class="page">
+  <div class="container">
+    <div class="page-head" data-reveal>
+      <h1 class="h1">Mes <span class="grad-text">commandes</span></h1>
+      <p class="lead">Statut, facture et recommande en un clic pour chacune de vos commandes.</p>
+    </div>
+    <div class="stack" data-orders></div>
+  </div>
+</main>
+
+<div data-footer></div>
+<script src="js/cart.js" defer></script>
+<script src="js/app.js" defer></script>
+<script src="js/animations.js" defer></script>
+</body>
+</html>

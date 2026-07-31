@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr" data-protected>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suivi de commande en direct — FOODLY</title>
+<meta name="description" content="Suivez votre commande FOODLY étape par étape : préparation en cuisine, emballage, départ du coursier et livraison, avec progression en temps réel.">
+<meta property="og:title" content="Suivi de commande en direct — FOODLY">
+<meta property="og:description" content="Timeline verticale animée et estimation d'arrivée pour votre commande FOODLY.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="js/auth.js"></script>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/public.css">
+</head>
+<body data-page="tracking" class="page-enter">
+<div data-header></div>
+
+<main class="page" data-tracking>
+  <div class="container">
+    <div class="steps" data-reveal>
+      <span class="step"><i>1</i>Panier</span>
+      <span class="step"><i>2</i>Coordonnées</span>
+      <span class="step"><i>3</i>Paiement</span>
+      <span class="step is-active"><i>4</i>Suivi</span>
+    </div>
+
+    <div class="empty" data-track-empty hidden>
+      <span class="empty-emoji">📦</span>
+      <h1 class="h3">Aucune commande en cours</h1>
+      <p class="muted">Dès qu'une commande est payée, son suivi minute par minute s'affiche ici.</p>
+      <a class="btn btn-primary" href="menu.html">Commander maintenant</a>
+    </div>
+
+    <div data-track-panel hidden>
+      <div class="page-head" data-reveal>
+        <h1 class="h1">Commande <span class="grad-text" data-track-ref></span></h1>
+        <p class="lead" data-track-eta></p>
+      </div>
+
+      <div class="track-layout">
+        <section class="card card-pad stack" data-reveal="left">
+          <div class="row-between">
+            <h2 class="h3">Progression</h2>
+            <span class="badge badge-orange"><span class="dot"></span><span data-track-status>En cours</span></span>
+          </div>
+          <div class="progress" data-track-progress><span></span></div>
+          <div class="timeline" data-timeline style="margin-top:22px"></div>
+        </section>
+
+        <div class="stack" data-reveal="right">
+          <div class="map-mock">
+            <svg class="map-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <defs><linearGradient id="routeGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#FF6B00"/><stop offset="100%" stop-color="#FF8A33"/>
+              </linearGradient></defs>
+              <path d="M12 68 C 34 22, 58 92, 86 40"/>
+            </svg>
+            <span class="map-pin" data-track-pin aria-hidden="true">🛵</span>
+          </div>
+
+          <div class="courier-card">
+            <span class="avatar avatar-lg" aria-hidden="true">YT</span>
+            <div>
+              <strong>Youssef T.</strong>
+              <p class="muted" style="font-size:.88rem">Coursier FOODLY · <span class="stars">★★★★★</span> 4,9</p>
+              <p class="dim" style="font-size:.82rem">Scooter électrique · sac isotherme contrôlé</p>
+            </div>
+            <span class="spacer"></span>
+            <button class="btn btn-glass btn-sm" type="button" data-track-help>Contacter</button>
+          </div>
+
+          <div class="card card-pad stack">
+            <h2 class="h3">Détail de la commande</h2>
+            <div data-track-items></div>
+            <div class="sum-row total"><span>Total payé</span><span class="num" data-track-total></span></div>
+            <a class="btn btn-glass btn-block btn-sm" href="orders-history.html">Voir l'historique</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div data-footer></div>
+<script src="js/cart.js" defer></script>
+<script src="js/app.js" defer></script>
+<script src="js/animations.js" defer></script>
+<script src="js/tracking.js" defer></script>
+</body>
+</html>

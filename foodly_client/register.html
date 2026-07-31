@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Créer un compte — FOODLY</title>
+<meta name="description" content="Créez votre compte FOODLY en une minute : commandes plus rapides, adresses enregistrées, favoris et suivi de livraison en direct.">
+<meta property="og:title" content="Créer un compte — FOODLY">
+<meta property="og:description" content="Inscription FOODLY : commandez plus vite et suivez vos livraisons en temps réel.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="js/auth.js"></script>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/public.css">
+</head>
+<body data-page="auth" class="page-enter">
+<div data-header></div>
+
+<main class="auth-page">
+  <div class="auth-bg" aria-hidden="true"><span class="auth-blob b1"></span><span class="auth-blob b2"></span></div>
+
+  <form class="auth-card" data-auth-form="register" novalidate>
+    <div>
+      <span class="badge badge-orange">Nouveau chez FOODLY</span>
+      <h1 class="h1" style="margin-top:12px">Créez votre <span class="grad-text">compte</span></h1>
+      <p class="muted" style="margin-top:8px">Une minute suffit pour commander plus vite la prochaine fois.</p>
+    </div>
+
+    <div class="form-grid cols-2">
+      <div class="field"><label class="label" for="regFirst">Prénom</label><input class="input" id="regFirst" name="firstName" required autocomplete="given-name"></div>
+      <div class="field"><label class="label" for="regLast">Nom</label><input class="input" id="regLast" name="lastName" required autocomplete="family-name"></div>
+    </div>
+    <div class="field"><label class="label" for="regMail">E-mail</label><input class="input" id="regMail" name="email" type="email" required autocomplete="email"></div>
+    <div class="field"><label class="label" for="regPhone">Téléphone</label><input class="input" id="regPhone" name="phone" type="tel" autocomplete="tel"></div>
+    <div class="field">
+      <label class="label" for="regPass">Mot de passe</label>
+      <div class="row" style="gap:8px">
+        <input class="input" id="regPass" name="password" type="password" required minlength="8" autocomplete="new-password">
+        <button class="btn btn-sm btn-ghost" type="button" data-toggle-pass="#regPass">Afficher</button>
+      </div>
+      <p class="dim" style="font-size:.8rem">8 caractères minimum, dont un chiffre.</p>
+    </div>
+
+    <label class="checkbox-row"><input type="checkbox" name="cgu" required> J'accepte les conditions générales et la politique de confidentialité de FOODLY.</label>
+
+    <button class="btn btn-primary btn-block btn-lg" type="submit" data-magnetic="0.22">Créer mon compte</button>
+
+    <div class="or-line">ou s'inscrire avec</div>
+    <div class="social-row">
+      <button class="btn btn-glass" type="button">Apple</button>
+      <button class="btn btn-glass" type="button">Google</button>
+    </div>
+
+    <p class="auth-switch">Déjà client ? <a href="login.html">Se connecter</a></p>
+  </form>
+</main>
+
+<div data-footer></div>
+<script src="js/cart.js" defer></script>
+<script src="js/app.js" defer></script>
+<script src="js/animations.js" defer></script>
+</body>
+</html>

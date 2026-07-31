@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connexion — FOODLY</title>
+<meta name="description" content="Connectez-vous à votre compte FOODLY pour retrouver vos adresses, vos favoris et l'historique de vos commandes.">
+<meta property="og:title" content="Connexion — FOODLY">
+<meta property="og:description" content="Accédez à votre espace client FOODLY : commandes, favoris et suivi en direct.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="js/auth.js"></script>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/public.css">
+</head>
+<body data-page="auth" class="page-enter">
+<div data-header></div>
+
+<main class="auth-page">
+  <div class="auth-bg" aria-hidden="true"><span class="auth-blob b1"></span><span class="auth-blob b2"></span></div>
+
+  <form class="auth-card" data-auth-form="login" novalidate>
+    <div>
+      <span class="badge badge-orange">Espace client</span>
+      <h1 class="h1" style="margin-top:12px">Bon retour <span class="grad-text">parmi nous</span></h1>
+      <p class="muted" style="margin-top:8px">Connectez-vous pour retrouver vos adresses et vos favoris.</p>
+    </div>
+
+    <div class="field"><label class="label" for="loginMail">E-mail</label><input class="input" id="loginMail" name="email" type="email" required autocomplete="email"></div>
+    <div class="field">
+      <label class="label" for="loginPass">Mot de passe</label>
+      <div class="row" style="gap:8px">
+        <input class="input" id="loginPass" name="password" type="password" required autocomplete="current-password">
+        <button class="btn btn-sm btn-ghost" type="button" data-toggle-pass="#loginPass">Afficher</button>
+      </div>
+    </div>
+
+    <label class="checkbox-row"><input type="checkbox" name="remember"> Rester connecté sur cet appareil</label>
+
+    <button class="btn btn-primary btn-block btn-lg" type="submit" data-magnetic="0.22">Se connecter</button>
+
+    <div class="or-line">ou continuer avec</div>
+    <div class="social-row">
+      <button class="btn btn-glass" type="button">Apple</button>
+      <button class="btn btn-glass" type="button">Google</button>
+    </div>
+
+    <p class="auth-switch">Pas encore de compte ? <a href="register.html">Créer un compte</a></p>
+  </form>
+</main>
+
+<div data-footer></div>
+<script src="js/cart.js" defer></script>
+<script src="js/app.js" defer></script>
+<script src="js/animations.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr" data-protected>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paiement sécurisé — FOODLY</title>
+<meta name="description" content="Choisissez votre moyen de paiement FOODLY : carte bancaire, portefeuille mobile ou espèces à la livraison, avec confirmation animée.">
+<meta property="og:title" content="Paiement sécurisé — FOODLY">
+<meta property="og:description" content="Interface de paiement FOODLY avec états visuels, validation de carte et confirmation de commande.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="js/auth.js"></script>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/public.css">
+</head>
+<body data-page="payment" class="page-enter">
+<div data-header></div>
+
+<main class="page" data-payment>
+  <div class="container">
+    <div class="steps" data-reveal>
+      <span class="step"><i>1</i>Panier</span>
+      <span class="step"><i>2</i>Coordonnées</span>
+      <span class="step is-active"><i>3</i>Paiement</span>
+      <span class="step"><i>4</i>Suivi</span>
+    </div>
+
+    <h1 class="h1 page-head" data-reveal>Paiement <span class="grad-text">sécurisé</span></h1>
+
+    <form class="split-layout" data-pay-form novalidate>
+      <div class="stack">
+        <section class="card card-pad stack" data-reveal>
+          <h2 class="h3">Moyen de paiement</h2>
+          <div class="pay-methods">
+            <button class="option-card is-active" type="button" data-method="card">
+              <span class="oc-icon" aria-hidden="true">💳</span>
+              <span><span class="oc-title">Carte bancaire</span><span class="oc-sub">Visa, Mastercard, American Express</span></span>
+              <span class="spacer"></span><span class="oc-check"></span>
+            </button>
+            <button class="option-card" type="button" data-method="wallet">
+              <span class="oc-icon" aria-hidden="true">📱</span>
+              <span><span class="oc-title">Portefeuille mobile</span><span class="oc-sub">Validation par empreinte sur votre téléphone</span></span>
+              <span class="spacer"></span><span class="oc-check"></span>
+            </button>
+            <button class="option-card" type="button" data-method="cash">
+              <span class="oc-icon" aria-hidden="true">💶</span>
+              <span><span class="oc-title">Espèces à la réception</span><span class="oc-sub">Prévoir l'appoint pour le coursier</span></span>
+              <span class="spacer"></span><span class="oc-check"></span>
+            </button>
+          </div>
+        </section>
+
+        <section class="card card-pad stack" data-card-fields data-reveal>
+          <h2 class="h3">Informations de carte</h2>
+          <div class="form-grid">
+            <div class="field"><label class="label" for="cardName">Nom du titulaire</label><input class="input" id="cardName" name="cardName" autocomplete="cc-name"></div>
+            <div class="field"><label class="label" for="cardNumber">Numéro de carte</label><input class="input" id="cardNumber" name="cardNumber" inputmode="numeric" placeholder="0000 0000 0000 0000" data-card-number autocomplete="cc-number"></div>
+            <div class="form-grid cols-2">
+              <div class="field"><label class="label" for="cardExp">Expiration</label><input class="input" id="cardExp" name="cardExp" placeholder="MM/AA" data-card-exp inputmode="numeric" autocomplete="cc-exp"></div>
+              <div class="field"><label class="label" for="cardCvc">Cryptogramme</label><input class="input" id="cardCvc" name="cardCvc" inputmode="numeric" maxlength="4" placeholder="123" autocomplete="cc-csc"></div>
+            </div>
+          </div>
+          <p class="dim" style="font-size:.82rem">🔒 Connexion chiffrée. Les données de carte ne sont jamais conservées par FOODLY.</p>
+        </section>
+      </div>
+
+      <aside class="summary-panel" data-reveal="right">
+        <h2 class="h3">À régler</h2>
+        <div class="sum-row total"><span>Total</span><span class="num" data-pay-total>0,00 €</span></div>
+        <p class="dim" style="font-size:.82rem;margin-top:8px">Frais de service et livraison inclus.</p>
+        <button class="btn btn-primary btn-block btn-lg" type="submit" data-pay-btn style="margin-top:14px">Payer maintenant</button>
+        <a class="btn btn-ghost btn-block btn-sm" href="checkout.html">Revenir aux coordonnées</a>
+      </aside>
+    </form>
+  </div>
+</main>
+
+<div class="confirm-overlay" data-confirm role="dialog" aria-modal="true" aria-label="Paiement confirmé">
+  <div class="confirm-card">
+    <span class="check-circle" aria-hidden="true">
+      <svg viewBox="0 0 52 52" fill="none"><path d="M14 27l8 8 16-17" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+    <h2 class="h2">Paiement confirmé</h2>
+    <p class="muted">Votre commande <strong data-confirm-ref></strong> part en cuisine. Redirection vers le suivi en direct…</p>
+  </div>
+</div>
+
+<div data-footer></div>
+<script src="js/cart.js" defer></script>
+<script src="js/app.js" defer></script>
+<script src="js/animations.js" defer></script>
+</body>
+</html>

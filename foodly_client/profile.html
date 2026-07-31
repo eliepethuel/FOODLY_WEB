@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr" data-protected>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon profil — FOODLY</title>
+<meta name="description" content="Gérez vos informations FOODLY : coordonnées, adresses de livraison, moyens de paiement, plats favoris et préférences de notification.">
+<meta property="og:title" content="Mon profil — FOODLY">
+<meta property="og:description" content="Espace client FOODLY : informations, adresses, paiements, favoris et paramètres.">
+<meta property="og:type" content="profile">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="js/auth.js"></script>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/public.css">
+</head>
+<body data-page="profile" class="page-enter">
+<div data-header></div>
+
+<main class="page">
+  <div class="container">
+    <div class="page-head" data-reveal>
+      <h1 class="h1">Mon <span class="grad-text">profil</span></h1>
+      <p class="lead">Vos informations restent sur cet appareil tant qu'aucun compte n'est connecté.</p>
+    </div>
+
+    <div class="profile-layout">
+      <aside class="profile-side" data-reveal="left">
+        <span class="avatar avatar-lg" aria-hidden="true">F</span>
+        <div>
+          <strong>Espace client</strong>
+          <p class="dim" style="font-size:.84rem">Connectez-vous pour synchroniser vos données</p>
+        </div>
+        <nav class="side-nav" data-profile-nav aria-label="Sections du profil">
+          <button type="button" class="is-active" data-panel="infos">Informations</button>
+          <button type="button" data-panel="adresses">Adresses</button>
+          <button type="button" data-panel="paiements">Paiements</button>
+          <button type="button" data-panel="favoris">Favoris</button>
+          <button type="button" data-panel="parametres">Paramètres</button>
+        </nav>
+        <a class="btn btn-glass btn-block btn-sm" href="login.html">Se connecter</a>
+      </aside>
+
+      <div class="stack">
+        <section class="card card-pad stack" data-panel-content="infos">
+          <h2 class="h3">Informations personnelles</h2>
+          <form class="form-grid" data-profile-form>
+            <div class="form-grid cols-2">
+              <div class="field"><label class="label" for="pFirst">Prénom</label><input class="input" id="pFirst" name="firstName" autocomplete="given-name"></div>
+              <div class="field"><label class="label" for="pLast">Nom</label><input class="input" id="pLast" name="lastName" autocomplete="family-name"></div>
+            </div>
+            <div class="field"><label class="label" for="pMail">E-mail</label><input class="input" id="pMail" name="email" type="email" autocomplete="email"></div>
+            <div class="field"><label class="label" for="pPhone">Téléphone</label><input class="input" id="pPhone" name="phone" type="tel" autocomplete="tel"></div>
+            <button class="btn btn-primary" type="submit">Enregistrer</button>
+          </form>
+        </section>
+
+        <section class="card card-pad stack" data-panel-content="adresses" hidden>
+          <h2 class="h3">Adresses enregistrées</h2>
+          <div class="info-list">
+            <div class="info-row"><span class="muted">Aucune adresse enregistrée pour le moment.</span></div>
+          </div>
+          <button class="btn btn-glass" type="button" onclick="window.location.href='checkout.html'">Ajouter une adresse</button>
+        </section>
+
+        <section class="card card-pad stack" data-panel-content="paiements" hidden>
+          <h2 class="h3">Moyens de paiement</h2>
+          <div class="info-list">
+            <div class="info-row"><span class="muted">Aucune carte enregistrée. Les cartes utilisées ne sont jamais stockées automatiquement.</span></div>
+          </div>
+          <a class="btn btn-glass" href="payment.html">Gérer au prochain paiement</a>
+        </section>
+
+        <section class="card card-pad stack" data-panel-content="favoris" hidden>
+          <h2 class="h3">Suggestions à ajouter en favoris</h2>
+          <div class="grid products-grid" data-favorites></div>
+        </section>
+
+        <section class="card card-pad stack" data-panel-content="parametres" hidden>
+          <h2 class="h3">Paramètres</h2>
+          <div class="info-list">
+            <div class="info-row"><span>Notifications de suivi</span><span class="switch is-on" role="switch" tabindex="0" aria-checked="true" data-switch-label="Suivi de commande"></span></div>
+            <div class="info-row"><span>Offres et nouveautés</span><span class="switch" role="switch" tabindex="0" aria-checked="false" data-switch-label="Offres"></span></div>
+            <div class="info-row"><span>Contact sans contact</span><span class="switch is-on" role="switch" tabindex="0" aria-checked="true" data-switch-label="Livraison sans contact"></span></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div data-footer></div>
+<script src="js/cart.js" defer></script>
+<script src="js/app.js" defer></script>
+<script src="js/animations.js" defer></script>
+</body>
+</html>

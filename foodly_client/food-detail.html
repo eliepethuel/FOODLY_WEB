@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr" data-protected>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Détail du plat — FOODLY</title>
+<meta name="description" content="Composition, allergènes, valeurs nutritionnelles et options de personnalisation du plat sélectionné sur la carte FOODLY.">
+<meta property="og:title" content="Détail du plat — FOODLY">
+<meta property="og:description" content="Photos, options, quantité et ajout au panier pour chaque plat de la carte FOODLY.">
+<meta property="og:type" content="product">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="js/auth.js"></script>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/public.css">
+</head>
+<body data-page="detail" class="page-enter">
+<div data-header></div>
+
+<main class="page" data-detail>
+  <div class="container">
+    <p class="dim" style="font-size:.86rem;margin-bottom:18px"><a href="menu.html">Menu</a> · <span data-d-cat></span></p>
+
+    <div class="detail-layout">
+      <div class="gallery" data-reveal="left">
+        <div class="gallery-main shine"><img data-d-image src="" alt="" width="768" height="576"></div>
+        <div class="thumbs" data-d-thumbs role="group" aria-label="Galerie photos"></div>
+      </div>
+
+      <div class="detail-panel" data-reveal="right">
+        <h1 class="h1" data-d-name></h1>
+        <div class="row" style="gap:16px;flex-wrap:wrap">
+          <span class="rating" data-d-rating></span>
+          <span class="badge">⏱ <span data-d-time></span></span>
+        </div>
+        <p class="lead" data-d-desc></p>
+
+        <div class="stack">
+          <h2 class="h3">Format</h2>
+          <div class="opt-row" data-d-sizes></div>
+        </div>
+
+        <div class="stack">
+          <h2 class="h3">Suppléments</h2>
+          <div class="opt-row" data-d-extras></div>
+        </div>
+
+        <div class="stack">
+          <h2 class="h3">Valeurs nutritionnelles</h2>
+          <div class="nutrition" data-d-nutrition></div>
+          <p class="dim" style="font-size:.84rem">Allergènes : <span data-d-allergens></span></p>
+        </div>
+
+        <div class="row-between card card-pad" data-cta-anchor>
+          <div class="qty">
+            <button type="button" data-qty-minus aria-label="Réduire la quantité">−</button>
+            <output data-d-qty>1</output>
+            <button type="button" data-qty-plus aria-label="Augmenter la quantité">+</button>
+          </div>
+          <p class="price num" data-d-price>0,00 €</p>
+          <button class="btn btn-primary" type="button" data-d-add data-magnetic="0.24">Ajouter au panier</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="section" style="padding-bottom:0">
+      <div class="section-head" data-reveal><div><h2 class="h1">Ça se marie <span class="grad-text">bien</span></h2></div></div>
+      <div class="grid products-grid" data-suggestions></div>
+    </section>
+  </div>
+</main>
+
+<div class="floating-cta">
+  <div><strong data-d-price class="price num">0,00 €</strong><p class="dim" style="font-size:.8rem">Prix total avec options</p></div>
+  <span class="spacer"></span>
+  <a class="btn btn-glass btn-sm" href="cart.html">Voir le panier</a>
+  <button class="btn btn-primary" type="button" data-d-add>Ajouter</button>
+</div>
+
+<div data-footer></div>
+<script src="js/cart.js" defer></script>
+<script src="js/app.js" defer></script>
+<script src="js/animations.js" defer></script>
+</body>
+</html>

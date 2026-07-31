@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FOODLY — Cuisine de chef livrée en moins de 30 minutes</title>
+<meta name="description" content="FOODLY, plateforme de commande premium : burgers maturés, pizzas au feu de bois, sushi omakase. Livraison, à emporter ou sur place, en moins de 30 minutes.">
+<meta property="og:title" content="FOODLY — Cuisine de chef livrée en moins de 30 minutes">
+<meta property="og:description" content="Commandez une cuisine de chef à Paris : signatures, pizzas 72 h, omakase du jour. Suivi de commande en temps réel.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="js/auth.js"></script>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/public.css">
+</head>
+<body data-page="home" class="page-enter">
+<div data-header></div>
+
+<main>
+  <section class="hero">
+    <div class="hero-bg" data-parallax="0.18">
+      <img src="img/hero.jpg" alt="Table de dégustation FOODLY dressée avec burger, viandes grillées et pommes de terre rôties" width="1920" height="1088" fetchpriority="high">
+    </div>
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <span class="badge badge-orange"><span class="dot"></span>Ouvert maintenant · Livraison en 28 min</span>
+        <h1 class="display" data-words="70">Le goût du chef, livré chaud chez vous.</h1>
+        <p class="lead">Une carte resserrée, cuisinée à la commande par nos chefs, avec des produits sourcés chaque matin. Livraison, à emporter ou sur place — vous choisissez.</p>
+
+        <form class="searchbar hero-search" data-hero-search role="search">
+          <span aria-hidden="true">🔎</span>
+          <label class="label" for="heroQ" hidden>Rechercher un plat</label>
+          <input id="heroQ" type="search" name="q" placeholder="Rechercher un plat, une envie, une catégorie…" autocomplete="off">
+          <button class="btn btn-primary" type="submit" data-magnetic="0.25">Rechercher</button>
+        </form>
+
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="menu.html" data-magnetic="0.3">Commander maintenant</a>
+          <a class="btn btn-glass btn-lg" href="#populaires">Voir les plats populaires</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat"><b><span data-count="28" data-suffix=" min">0</span></b><span>Livraison moyenne</span></div>
+          <div class="hero-stat"><b><span data-count="4.9" data-decimals="1">0</span></b><span>Note clients</span></div>
+          <div class="hero-stat"><b><span data-count="62" data-suffix="k">0</span></b><span>Commandes servies</span></div>
+        </div>
+      </div>
+
+      <div class="hero-floats" aria-hidden="true">
+        <div class="float-card fc-1 float">
+          <img src="img/sushi.jpg" alt="" loading="lazy">
+          <div class="row-between"><strong>Omakase du jour</strong><span class="badge badge-orange">Chef</span></div>
+        </div>
+        <div class="float-card fc-2 float-slow">
+          <img src="img/dessert.jpg" alt="" loading="lazy">
+          <div class="row-between"><strong>Fondant Or</strong><span class="rating"><span class="stars">★★★★★</span></span></div>
+        </div>
+        <div class="float-mini float">
+          <span class="avatar" aria-hidden="true">✓</span>
+          <div><strong style="display:block;font-size:.92rem">Cuisine ouverte</strong><span class="dim" style="font-size:.8rem">Préparation en direct</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true"><span>Défiler</span><span></span></div>
+  </section>
+
+  <section class="section" id="categories">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div><h2 class="h1">Explorez la <span class="grad-text">carte</span></h2><p class="lead">Sept univers, une même exigence : produit frais, cuisson minute, dressage soigné.</p></div>
+        <a class="btn btn-glass" href="menu.html">Toute la carte</a>
+      </div>
+      <div class="grid cat-grid" data-categories data-stagger="70"></div>
+    </div>
+  </section>
+
+  <section class="section" id="populaires">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div><h2 class="h1">Les plus <span class="grad-text">commandés</span></h2><p class="lead">Classement établi sur les notes et le volume de commandes des trente derniers jours.</p></div>
+        <a class="btn btn-glass" href="menu.html">Voir plus</a>
+      </div>
+      <div class="grid products-grid" data-popular></div>
+    </div>
+  </section>
+
+  <section class="section" id="promotions">
+    <div class="container">
+      <div class="section-head" data-reveal><div><h2 class="h1">Offres du <span class="grad-text">moment</span></h2></div></div>
+      <div class="grid promo-grid" data-stagger="90">
+        <article class="promo-card glow-hover" data-tilt="6">
+          <span class="badge badge-orange">−20 % ce soir</span>
+          <h3 class="h2">Menu Signature à partager</h3>
+          <p class="muted">Smash Signature, frites de pomme de terre rattes et Citrus Spritz maison, servis dès 19 h.</p>
+          <p class="promo-code">CODE · SIGNATURE20</p>
+        </article>
+        <article class="promo-card alt glow-hover" data-tilt="6">
+          <span class="badge">Livraison offerte</span>
+          <h3 class="h2">Dès 35 € de commande</h3>
+          <p class="muted">La livraison passe automatiquement à 0 € dans le panier, sans code à saisir.</p>
+          <p class="promo-code">AUTOMATIQUE</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="avis">
+    <div class="container">
+      <div class="section-head" data-reveal><div><h2 class="h1">Ils ont <span class="grad-text">goûté</span></h2><p class="lead">Avis vérifiés après commande livrée.</p></div></div>
+      <div class="grid tm-grid" data-stagger="80">
+        <article class="tm-card">
+          <span class="stars">★★★★★</span>
+          <p>« Le Smash Signature arrive encore fumant, le pain reste croustillant. C'est la première fois qu'une livraison tient ce niveau. »</p>
+          <div class="tm-person"><span class="avatar">CL</span><div><strong>Camille Laurent</strong><p class="dim" style="font-size:.82rem">Paris 2e · 14 commandes</p></div></div>
+        </article>
+        <article class="tm-card">
+          <span class="stars">★★★★★</span>
+          <p>« L'omakase change chaque jour selon l'arrivage et c'est toujours juste. Le suivi minute par minute rassure vraiment. »</p>
+          <div class="tm-person"><span class="avatar">SB</span><div><strong>Samir Benali</strong><p class="dim" style="font-size:.82rem">Paris 11e · 31 commandes</p></div></div>
+        </article>
+        <article class="tm-card">
+          <span class="stars">★★★★★</span>
+          <p>« Commande passée à midi pile, récupérée à emporter en huit minutes. L'organisation est irréprochable. »</p>
+          <div class="tm-person"><span class="avatar">MR</span><div><strong>Marie Rousseau</strong><p class="dim" style="font-size:.82rem">Paris 1er · 7 commandes</p></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="chiffres">
+    <div class="container">
+      <div class="stats-band" data-reveal="scale">
+        <div class="stat-cell"><span class="stat-value" data-count="62" data-suffix="k">0</span><span class="stat-label">Commandes livrées</span></div>
+        <div class="stat-cell"><span class="stat-value" data-count="28" data-suffix=" min">0</span><span class="stat-label">Délai moyen</span></div>
+        <div class="stat-cell"><span class="stat-value" data-count="4.9" data-decimals="1">0</span><span class="stat-label">Note moyenne</span></div>
+        <div class="stat-cell"><span class="stat-value" data-count="98" data-suffix=" %">0</span><span class="stat-label">Clients qui recommandent</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="histoire">
+    <div class="container">
+      <div class="cta-band" data-reveal>
+        <span class="badge badge-orange">Maison fondée en 2019</span>
+        <h2 class="h1">Prêt à passer à table&nbsp;?</h2>
+        <p class="lead" style="max-width:56ch">Composez votre commande en deux minutes, suivez la préparation en direct et récupérez-la chaude, à l'heure prévue.</p>
+        <div class="hero-cta" style="justify-content:center">
+          <a class="btn btn-primary btn-lg" href="menu.html" data-magnetic="0.3">Voir le menu</a>
+          <a class="btn btn-glass btn-lg" href="register.html">Créer un compte</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div data-footer></div>
+<script src="js/cart.js" defer></script>
+<script src="js/app.js" defer></script>
+<script src="js/animations.js" defer></script>
+</body>
+</html>

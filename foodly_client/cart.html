@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr" data-protected>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon panier — FOODLY</title>
+<meta name="description" content="Vérifiez votre panier FOODLY : quantités, mode de retrait (livraison, à emporter, sur place) et total mis à jour en temps réel.">
+<meta property="og:title" content="Mon panier — FOODLY">
+<meta property="og:description" content="Panier FOODLY avec quantités animées, choix du mode de commande et total dynamique.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="js/auth.js"></script>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/public.css">
+</head>
+<body data-page="cart" class="page-enter">
+<div data-header></div>
+
+<main class="page">
+  <div class="container">
+    <div class="steps" data-reveal>
+      <span class="step is-active"><i>1</i>Panier</span>
+      <span class="step"><i>2</i>Coordonnées</span>
+      <span class="step"><i>3</i>Paiement</span>
+      <span class="step"><i>4</i>Suivi</span>
+    </div>
+
+    <h1 class="h1 page-head" data-reveal>Votre <span class="grad-text">panier</span></h1>
+
+    <div class="split-layout">
+      <div class="stack">
+        <div class="stack" data-cart-list></div>
+
+        <section class="card card-pad stack" data-reveal>
+          <h2 class="h3">Mode de commande</h2>
+          <div class="stack">
+            <button class="option-card" type="button" data-mode="delivery">
+              <span class="oc-icon" aria-hidden="true">🛵</span>
+              <span><span class="oc-title">Livraison</span><span class="oc-sub">Chez vous en 28 min · offerte dès 35 €</span></span>
+              <span class="spacer"></span><span class="oc-check"></span>
+            </button>
+            <button class="option-card" type="button" data-mode="pickup">
+              <span class="oc-icon" aria-hidden="true">🥡</span>
+              <span><span class="oc-title">À emporter</span><span class="oc-sub">Prêt en 12 min au comptoir</span></span>
+              <span class="spacer"></span><span class="oc-check"></span>
+            </button>
+            <button class="option-card" type="button" data-mode="dinein">
+              <span class="oc-icon" aria-hidden="true">🍽️</span>
+              <span><span class="oc-title">Sur place</span><span class="oc-sub">Service à table, salle du 18 rue des Halles</span></span>
+              <span class="spacer"></span><span class="oc-check"></span>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <aside class="summary-panel" data-reveal="right">
+        <h2 class="h3">Résumé</h2>
+        <div data-cart-summary></div>
+        <div class="stack" style="margin-top:14px" data-free-progress-wrap>
+          <div class="progress" data-free-progress><span></span></div>
+          <p class="dim" style="font-size:.82rem" data-free-label></p>
+        </div>
+        <a class="btn btn-primary btn-block btn-lg" href="checkout.html" data-checkout-btn style="margin-top:14px">Passer commande</a>
+        <a class="btn btn-ghost btn-block btn-sm" href="menu.html">Continuer mes achats</a>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<div data-footer></div>
+<script src="js/cart.js" defer></script>
+<script src="js/app.js" defer></script>
+<script src="js/animations.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr" data-protected>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu FOODLY — Burgers, pizzas, sushi et bowls</title>
+<meta name="description" content="Parcourez la carte FOODLY : burgers maturés, pizzas au feu de bois, omakase, bowls et desserts de chef. Filtres par catégorie, prix et temps de préparation.">
+<meta property="og:title" content="Menu FOODLY — Burgers, pizzas, sushi et bowls">
+<meta property="og:description" content="La carte complète FOODLY avec recherche instantanée, filtres et ajout au panier animé.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="js/auth.js"></script>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/public.css">
+</head>
+<body data-page="menu" class="page-enter">
+<div data-header></div>
+
+<main class="page">
+  <div class="container page-head" data-reveal>
+    <span class="badge badge-orange"><span class="dot"></span>Cuisine ouverte · 11h00 – 23h30</span>
+    <h1 class="h1" style="margin-top:14px">Notre <span class="grad-text">carte</span></h1>
+    <p class="lead" style="max-width:60ch">Chaque plat est préparé à la commande. Les temps affichés correspondent à la préparation en cuisine, hors trajet.</p>
+  </div>
+
+  <div class="menu-toolbar">
+    <div class="container toolbar-inner">
+      <div class="searchbar">
+        <span aria-hidden="true">🔎</span>
+        <label class="label" for="menuSearch" hidden>Rechercher dans le menu</label>
+        <input id="menuSearch" type="search" placeholder="Rechercher un plat…" data-menu-search autocomplete="off">
+      </div>
+      <div class="chips" data-menu-chips role="group" aria-label="Filtrer par catégorie"></div>
+      <div class="filters-row">
+        <label class="label" for="menuSort">Trier par</label>
+        <select id="menuSort" class="select" data-menu-sort style="max-width:230px">
+          <option value="popular">Popularité</option>
+          <option value="rating">Meilleures notes</option>
+          <option value="price-asc">Prix croissant</option>
+          <option value="price-desc">Prix décroissant</option>
+          <option value="time">Temps de préparation</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="results-line"><span data-result-count>Chargement…</span><span>Prix TTC, hors frais de service</span></div>
+    <div class="grid products-grid" data-menu-grid></div>
+  </div>
+</main>
+
+<div data-footer></div>
+<script src="js/cart.js" defer></script>
+<script src="js/app.js" defer></script>
+<script src="js/animations.js" defer></script>
+</body>
+</html>

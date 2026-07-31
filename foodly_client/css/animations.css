@@ -1,0 +1,328 @@
+/* FOODLY — animations.css : keyframes, scroll reveal, micro-interactions */
+
+@keyframes fl-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fl-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fl-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fl-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+@keyframes fl-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fl-shimmer {
+  0% {
+    background-position: -420px 0;
+  }
+  100% {
+    background-position: 420px 0;
+  }
+}
+
+@keyframes fl-pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 107, 0, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 16px rgba(255, 107, 0, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 107, 0, 0);
+  }
+}
+
+@keyframes fl-aurora {
+  0% {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6%, 5%, 0) scale(1.15);
+  }
+  100% {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+  }
+}
+
+@keyframes fl-fly {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--fly-x), var(--fly-y), 0) scale(0.25);
+  }
+}
+
+@keyframes fl-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.28);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes fl-progress-glow {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes fl-word-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 90%, 0) rotate(3deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Scroll reveal ---------- */
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+  transition-delay: var(--delay, 0ms);
+  will-change: opacity, transform;
+}
+
+[data-reveal="scale"] {
+  transform: scale(0.95);
+}
+
+[data-reveal="left"] {
+  transform: translate3d(-34px, 0, 0);
+}
+
+[data-reveal="right"] {
+  transform: translate3d(34px, 0, 0);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Staggered children */
+[data-stagger] > * {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+}
+
+[data-stagger].is-visible > * {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hero word animation */
+.word {
+  display: inline-block;
+  opacity: 0;
+  animation: fl-word-in 0.9s var(--ease) forwards;
+  animation-delay: var(--delay, 0ms);
+}
+
+/* Utility animations */
+.float {
+  animation: fl-float 7s ease-in-out infinite;
+}
+
+.float-slow {
+  animation: fl-float 10s ease-in-out infinite;
+}
+
+/* Magnetic buttons */
+[data-magnetic] {
+  transition: transform 0.35s var(--ease);
+  will-change: transform;
+}
+
+/* Hover 3D card */
+[data-tilt] {
+  transform-style: preserve-3d;
+  transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+  will-change: transform;
+}
+
+[data-tilt] > * {
+  transform: translateZ(0);
+}
+
+/* Light sweep on hover */
+.shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.shine::after {
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: -120%;
+  width: 60%;
+  height: 220%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(255, 255, 255, 0.16),
+    rgba(255, 138, 51, 0.12),
+    transparent
+  );
+  transform: rotate(12deg);
+  transition: left 0.85s var(--ease);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.shine:hover::after {
+  left: 130%;
+}
+
+/* Cursor spotlight glow */
+.glow-hover {
+  position: relative;
+}
+
+.glow-hover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 107, 0, 0.18),
+    transparent 62%
+  );
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.glow-hover:hover::before {
+  opacity: 1;
+}
+
+/* Skeleton loader */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: var(--r-sm);
+  color: transparent !important;
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.09),
+    transparent
+  );
+  background-size: 420px 100%;
+  animation: fl-shimmer 1.25s linear infinite;
+}
+
+.skeleton-card {
+  height: 320px;
+  border-radius: var(--r);
+}
+
+.skeleton-line {
+  height: 12px;
+  border-radius: 8px;
+}
+
+/* Flying item for add-to-cart */
+.fly-dot {
+  position: fixed;
+  z-index: 200;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--grad-orange);
+  box-shadow: var(--sh-orange);
+  pointer-events: none;
+  animation: fl-fly 0.75s var(--ease) forwards;
+}
+
+.cart-bump {
+  animation: fl-pop 0.45s var(--ease);
+}
+
+/* Page enter */
+.page-enter {
+  animation: fl-fade-in 0.6s var(--ease) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal],
+  [data-stagger] > *,
+  .word {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
