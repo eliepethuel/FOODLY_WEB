@@ -1,11 +1,13 @@
-from django.urls import path
-from menu.views.menu_views import menu, api_plats, api_categories
+from django.urls import path, include
+from rest_framework.routers import DefaultRouter
+from menu.api import PlatViewSet, CategorieMenuViewSet
 
 app_name = 'menu'
 
-urlpatterns = [
-    path('', menu, name='menu'),
-    path('api/plats/', api_plats, name='api_plats'),
-    path('api/categories/', api_categories, name='api_categories'),
-]
+router = DefaultRouter()
+router.register(r'plats', PlatViewSet, basename='plat')
+router.register(r'categories', CategorieMenuViewSet, basename='categorie')
 
+urlpatterns = [
+    path('', include(router.urls)),
+]

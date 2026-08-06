@@ -113,9 +113,11 @@ class Commande(StandardModel):
 
     def calculer_total(self):
         """Recalcule et sauvegarde le prix total depuis les lignes."""
+        # On calcule la somme (ligne.prix_unitaire * ligne.quantite)
         total = sum(
             ligne.prix_unitaire * ligne.quantite
             for ligne in self.lignes.all()
+            if ligne.prix_unitaire is not None
         )
         self.prix_total = total
         self.save(update_fields=['prix_total'])
@@ -178,3 +180,19 @@ class ArticleCommande(StandardModel):
     @property
     def prix_total_ligne(self):
         return self.prix_unitaire * self.quantite
+
+    def save(self, *args, **kwargs):
+        # Auto-fetch price from plat if not set
+        if not self.prix_unitaire and self.plat:
+            self.prix_unitaire = self.plat.prix
+        super().save(*args, **kwargs)
+        # Auto-recalculate the order's total
+        if self.commande:
+            self.commande.calculer_total()
+
+    def delete(self, *args, **kwargs):
+        commande = self.commande
+        super().delete(*args, **kwargs)
+        # Recalculate after deletion
+        if commande:
+            commande.calculer_total()

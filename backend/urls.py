@@ -8,24 +8,19 @@ urlpatterns = [
     # Admin Django (avec Jazzmin)
     path('foodly/', admin.site.urls),
 
-    # Site client public
-    path('', include('restaurants.urls')),
-    path('base/', include('base.urls')),
-    path('accounts/', include('accounts.urls')),
-    path('menu/', include('menu.urls')),
-    path('cart/', include('cart.urls')),
-    path('orders/', include('orders.urls')),
-    path('delivery/', include('delivery.urls')),
-    path('payements/', include('payements.urls')),
-    path('notifications/', include('notifications.urls')),
-    path('reviews/', include('reviews.urls')),
-
-    # API REST (Django REST Framework)
-    # path('api/', include('api.urls')),  # À activer à la Phase 2
-
-    # Back-office ERP staff
-    path('staff/', include('staff.urls')),
-
+    # Endpoints API REST
+    path('api/accounts/', include('accounts.urls')),
+    path('api/restaurants/', include('restaurants.urls')),
+    path('api/menu/', include('menu.urls')),
+    path('api/cart/', include('cart.urls')),
+    path('api/orders/', include('orders.urls')),
+    path('api/payments/', include('payements.urls')),  # the app is named payements
+    path('api/reservations/', include('reservations.urls')),
+    path('api/delivery/', include('delivery.urls')),
+    path('api/notifications/', include('notifications.urls')),
+    path('api/reviews/', include('reviews.urls')),
+    path('api/staff/', include('staff.urls')),
+    path('api/stock/', include('stock.urls')),
 ]
 
 # Serving des fichiers media en développement (DEBUG=True uniquement)

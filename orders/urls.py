@@ -1,10 +1,14 @@
-from django.urls import path
-from orders.views.commande import commande_view
-from orders.views.historique import historique_view
+from django.urls import path, include
+from rest_framework.routers import DefaultRouter
+from orders.api import CommandeViewSet, ArticleCommandeViewSet
 
 app_name = 'orders'
 
+router = DefaultRouter()
+router.register(r'commandes', CommandeViewSet, basename='commande')
+router.register(r'articles', ArticleCommandeViewSet, basename='articlecommande')
+
 urlpatterns = [
-    path('commande/', commande_view, name='commande'),
-    path('historique/', historique_view, name='historique'),
+    path('', include(router.urls)),
 ]
+

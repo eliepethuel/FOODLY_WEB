@@ -1,11 +1,14 @@
 from django.urls import path
-from accounts.views.login import login_view, logout_view
-from accounts.views.profile import profile_view
+from rest_framework_simplejwt.views import (
+    TokenObtainPairView,
+    TokenRefreshView,
+)
+from accounts.api import ProfileAPIView
 
 app_name = 'accounts'
 
 urlpatterns = [
-    path('login/', login_view, name='login'),
-    path('logout/', logout_view, name='logout'),
-    path('profile/', profile_view, name='profile'),
+    path('token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
+    path('token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
+    path('profile/', ProfileAPIView.as_view(), name='api_profile'),
 ]
